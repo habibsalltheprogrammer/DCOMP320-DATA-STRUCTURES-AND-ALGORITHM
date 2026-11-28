@@ -18,6 +18,16 @@ Python
 2. Binary Tree Traversals
 3. Huffman Coding
 4. Dijkstra's Algorithm
+5. Prim's Minimum Spanning Tree Algorithm
+6. Stack Data Structure
+
+## Project Structure
+
+- `src/` – Python source code implementations.
+- `reports/` – Technical documentation and explanations.
+- `screenshots/` – Evidence of program execution and testing.
+- `diagrams/` – Project diagrams and visual representations.
+- `tests/` – Project testing files.
 
 ## Project Type
 
