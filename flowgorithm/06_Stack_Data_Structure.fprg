@@ -1,0 +1,33 @@
+<?xml version="1.0"?>
+<flowgorithm fileversion="3.0">
+  <attributes>
+    <attribute name="name" value="Stack Data Structure"/>
+    <attribute name="authors" value="DCOMP320 Project"/>
+    <attribute name="about" value="Executable menu-driven stack with push, pop, peek, display, and empty check."/>
+  </attributes>
+  <function name="Main" type="None" variable="">
+    <parameters/>
+    <body>
+<comment text="Stack follows LIFO: Last In, First Out. The top variable stores the index of the current top element. Capacity is 20."/>
+<declare name="items" type="Integer" array="True" size="20"/>
+<declare name="top" type="Integer" array="False" size=""/>
+<declare name="choice" type="Integer" array="False" size=""/>
+<declare name="newItem" type="Integer" array="False" size=""/>
+<declare name="i" type="Integer" array="False" size=""/>
+<assign variable="top" expression="-1"/>
+<assign variable="choice" expression="0"/>
+<while expression="choice &lt;&gt; 6"><body><output expression="&quot;STACK MENU: 1 Push, 2 Pop, 3 Peek, 4 Display, 5 Is Empty, 6 Exit&quot;" newline="True"/>
+<input variable="choice"/>
+<if expression="choice = 1"><then><if expression="top &lt; 19"><then><output expression="&quot;Enter integer item to push:&quot;" newline="True"/>
+<input variable="newItem"/>
+<assign variable="top" expression="top + 1"/>
+<assign variable="items[top]" expression="newItem"/>
+<output expression="&quot;Item pushed.&quot;" newline="True"/></then><else><output expression="&quot;Stack overflow: stack is full.&quot;" newline="True"/></else></if></then><else><if expression="choice = 2"><then><if expression="top &gt;= 0"><then><output expression="items[top]" newline="True"/>
+<assign variable="top" expression="top - 1"/>
+<output expression="&quot;Item popped.&quot;" newline="True"/></then><else><output expression="&quot;Stack underflow: stack is empty.&quot;" newline="True"/></else></if></then><else><if expression="choice = 3"><then><if expression="top &gt;= 0"><then><output expression="items[top]" newline="True"/></then><else><output expression="&quot;Stack is empty.&quot;" newline="True"/></else></if></then><else><if expression="choice = 4"><then><if expression="top &gt;= 0"><then><assign variable="i" expression="top"/>
+<while expression="i &gt;= 0"><body><output expression="items[i]" newline="True"/>
+<assign variable="i" expression="i - 1"/></body></while></then><else><output expression="&quot;Stack is empty.&quot;" newline="True"/></else></if></then><else><if expression="choice = 5"><then><if expression="top = -1"><then><output expression="&quot;Stack is empty: True&quot;" newline="True"/></then><else><output expression="&quot;Stack is empty: False&quot;" newline="True"/></else></if></then><else><if expression="choice &lt;&gt; 6"><then><output expression="&quot;Invalid choice.&quot;" newline="True"/></then><else></else></if></else></if></else></if></else></if></else></if></else></if></body></while>
+<output expression="&quot;Exiting stack program.&quot;" newline="True"/>
+    </body>
+  </function>
+</flowgorithm>

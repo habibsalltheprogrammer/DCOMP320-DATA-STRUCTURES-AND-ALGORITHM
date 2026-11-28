@@ -1,0 +1,22 @@
+<?xml version="1.0"?>
+<flowgorithm fileversion="3.0">
+  <attributes>
+    <attribute name="name" value="Prim's Minimum Spanning Tree"/>
+    <attribute name="authors" value="DCOMP320 Project"/>
+    <attribute name="about" value="Flowchart outline and verified minimum spanning tree totals for both assignment graphs."/>
+  </attributes>
+  <function name="Main" type="None" variable="">
+    <parameters/>
+    <body>
+<comment text="Prim's algorithm constructs a minimum spanning tree (MST), not single-source shortest paths."/>
+<output expression="&quot;PRIM'S MINIMUM SPANNING TREE - FIGURE 1&quot;" newline="True"/>
+<output expression="&quot;Start at vertex A and mark it visited.&quot;" newline="True"/>
+<output expression="&quot;Place all edges leaving visited vertices into a minimum-priority queue.&quot;" newline="True"/>
+<output expression="&quot;Choose the lowest-weight edge that connects a visited vertex to an unvisited vertex.&quot;" newline="True"/>
+<output expression="&quot;Add that edge to the MST and mark the new vertex visited.&quot;" newline="True"/>
+<output expression="&quot;Repeat until all vertices are visited and V-1 edges have been selected.&quot;" newline="True"/>
+<output expression="&quot;Figure 1 MST weight: 35 (11 edges for 12 vertices).&quot;" newline="True"/>
+<output expression="&quot;Figure 2 MST weight: 42 (9 edges for 10 vertices).&quot;" newline="True"/>
+    </body>
+  </function>
+</flowgorithm>

@@ -1,0 +1,23 @@
+<?xml version="1.0"?>
+<flowgorithm fileversion="3.0">
+  <attributes>
+    <attribute name="name" value="Dijkstra's Algorithm"/>
+    <attribute name="authors" value="DCOMP320 Project"/>
+    <attribute name="about" value="Flowchart outline and verified Figure 1 shortest path from A to L."/>
+  </attributes>
+  <function name="Main" type="None" variable="">
+    <parameters/>
+    <body>
+<comment text="Dijkstra's algorithm finds shortest paths from source A in a graph with non-negative edge weights."/>
+<output expression="&quot;DIJKSTRA - FIGURE 1&quot;" newline="True"/>
+<output expression="&quot;Initialize distance(A)=0 and all other distances=infinity.&quot;" newline="True"/>
+<output expression="&quot;Select the unvisited vertex with the smallest tentative distance.&quot;" newline="True"/>
+<output expression="&quot;For each neighbour, calculate candidate = distance(current) + edge weight.&quot;" newline="True"/>
+<output expression="&quot;If candidate is smaller, update the neighbour distance and predecessor.&quot;" newline="True"/>
+<output expression="&quot;Mark current vertex visited and repeat until all reachable vertices are visited.&quot;" newline="True"/>
+<output expression="&quot;Shortest path A to L: A - D - H - E - J - L&quot;" newline="True"/>
+<output expression="&quot;Path cost: 4 + 9 + 4 + 2 + 1 = 20&quot;" newline="True"/>
+<output expression="&quot;The same process is applied to Figure 2 from source A.&quot;" newline="True"/>
+    </body>
+  </function>
+</flowgorithm>

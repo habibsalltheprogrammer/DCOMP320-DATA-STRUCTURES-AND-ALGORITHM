@@ -1,0 +1,24 @@
+<?xml version="1.0"?>
+<flowgorithm fileversion="3.0">
+  <attributes>
+    <attribute name="name" value="Tower of Hanoi - Recursion"/>
+    <attribute name="authors" value="DCOMP320 Project"/>
+    <attribute name="about" value="Flowchart for the Tower of Hanoi recurrence and minimum move calculation."/>
+  </attributes>
+  <function name="Main" type="None" variable="">
+    <parameters/>
+    <body>
+<comment text="Tower of Hanoi uses recursion: move n-1 disks to the auxiliary peg, move the largest disk, then move n-1 disks to the destination."/>
+<declare name="disks" type="Integer" array="False" size=""/>
+<declare name="totalMoves" type="Integer" array="False" size=""/>
+<output expression="&quot;TOWER OF HANOI - RECURSIVE SOLUTION&quot;" newline="True"/>
+<output expression="&quot;Enter the number of disks (1 to 20):&quot;" newline="True"/>
+<input variable="disks"/>
+<if expression="disks &gt;= 1 and disks &lt;= 20"><then><assign variable="totalMoves" expression="2 ^ disks - 1"/>
+<output expression="&quot;Minimum number of moves:&quot;" newline="True"/>
+<output expression="totalMoves" newline="True"/>
+<output expression="&quot;Recursive steps: Hanoi(n-1, A, C, B); move disk n from A to C; Hanoi(n-1, B, A, C).&quot;" newline="True"/>
+<output expression="&quot;Base case: when n = 1, move the disk directly from source to destination.&quot;" newline="True"/></then><else><output expression="&quot;Invalid input. Enter a disk count from 1 to 20.&quot;" newline="True"/></else></if>
+    </body>
+  </function>
+</flowgorithm>

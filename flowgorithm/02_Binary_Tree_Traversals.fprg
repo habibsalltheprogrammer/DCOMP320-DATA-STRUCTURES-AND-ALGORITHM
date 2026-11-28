@@ -1,0 +1,19 @@
+<?xml version="1.0"?>
+<flowgorithm fileversion="3.0">
+  <attributes>
+    <attribute name="name" value="Binary Tree Traversals"/>
+    <attribute name="authors" value="DCOMP320 Project"/>
+    <attribute name="about" value="Flowchart selection and traversal results for the assignment's complete 31-node binary tree."/>
+  </attributes>
+  <function name="Main" type="None" variable="">
+    <parameters/>
+    <body>
+<comment text="The complete binary tree contains nodes 1 through 31. Pre-order: Root-Left-Right; In-order: Left-Root-Right; Post-order: Left-Right-Root; Level-order: breadth-first using a queue."/>
+<declare name="choice" type="Integer" array="False" size=""/>
+<output expression="&quot;BINARY TREE TRAVERSALS - 31 NODE TREE&quot;" newline="True"/>
+<output expression="&quot;Choose: 1 Pre-order, 2 In-order, 3 Post-order, 4 Level-order&quot;" newline="True"/>
+<input variable="choice"/>
+<if expression="choice = 1"><then><output expression="&quot;Pre-order: 1 2 4 8 16 17 9 18 19 5 10 20 21 11 22 23 3 6 12 24 25 13 26 27 7 14 28 29 15 30 31&quot;" newline="True"/></then><else><if expression="choice = 2"><then><output expression="&quot;In-order: 16 8 17 4 18 9 19 2 20 10 21 5 22 11 23 1 24 12 25 6 26 13 27 3 28 14 29 7 30 15 31&quot;" newline="True"/></then><else><if expression="choice = 3"><then><output expression="&quot;Post-order: 16 17 8 18 19 9 4 20 21 10 22 23 11 5 2 24 25 12 26 27 13 6 28 29 14 30 31 15 7 3 1&quot;" newline="True"/></then><else><if expression="choice = 4"><then><output expression="&quot;Level-order: 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15 16 17 18 19 20 21 22 23 24 25 26 27 28 29 30 31&quot;" newline="True"/></then><else><output expression="&quot;Invalid choice. Select 1, 2, 3, or 4.&quot;" newline="True"/></else></if></else></if></else></if></else></if>
+    </body>
+  </function>
+</flowgorithm>

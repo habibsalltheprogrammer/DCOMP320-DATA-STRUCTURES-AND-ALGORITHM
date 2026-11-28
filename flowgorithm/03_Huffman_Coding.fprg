@@ -1,0 +1,26 @@
+<?xml version="1.0"?>
+<flowgorithm fileversion="3.0">
+  <attributes>
+    <attribute name="name" value="Huffman Coding"/>
+    <attribute name="authors" value="DCOMP320 Project"/>
+    <attribute name="about" value="Flowchart of the Huffman tree construction and weighted encoded-length calculation."/>
+  </attributes>
+  <function name="Main" type="None" variable="">
+    <parameters/>
+    <body>
+<comment text="Huffman coding repeatedly combines the two least-frequent nodes to build an optimal prefix-code tree."/>
+<declare name="totalBits" type="Integer" array="False" size=""/>
+<output expression="&quot;HUFFMAN CODING&quot;" newline="True"/>
+<output expression="&quot;Input frequencies: a=2, b=4, c=8, d=16, e=16&quot;" newline="True"/>
+<output expression="&quot;Step 1: Combine a(2) and b(4) to create node 6.&quot;" newline="True"/>
+<output expression="&quot;Step 2: Combine node 6 and c(8) to create node 14.&quot;" newline="True"/>
+<output expression="&quot;Step 3: Combine node 14 and e(16) to create node 30.&quot;" newline="True"/>
+<output expression="&quot;Step 4: Combine d(16) and node 30 to create root 46.&quot;" newline="True"/>
+<output expression="&quot;Generated codes: a=1000, b=1001, c=101, d=0, e=11&quot;" newline="True"/>
+<assign variable="totalBits" expression="(2 * 4) + (4 * 4) + (8 * 3) + (16 * 1) + (16 * 2)"/>
+<output expression="&quot;Total encoded length in bits:&quot;" newline="True"/>
+<output expression="totalBits" newline="True"/>
+<output expression="&quot;The encoded length is the sum of frequency multiplied by code length.&quot;" newline="True"/>
+    </body>
+  </function>
+</flowgorithm>
