@@ -1,0 +1,512 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>{{ page_title }} | DSA</title>
+
+    <link rel="stylesheet" href="/static/css/style.css">
+    <link rel="stylesheet" href="/static/css/stack.css">
+</head>
+
+<body>
+
+    <main class="stack-page">
+
+        <!-- PAGE HEADER -->
+        <header class="stack-header">
+
+            <a href="/" class="back-link">
+                ← Back to Dashboard
+            </a>
+
+            <div class="header-content">
+                <span class="section-label">DATA STRUCTURES</span>
+
+                <h1>Stack Data Structure</h1>
+
+                <p>
+                    Explore how a stack works through interactive
+                    Push, Pop, Peek, Display and Check Empty operations.
+                </p>
+            </div>
+
+        </header>
+
+
+        <!-- STACK INTRODUCTION -->
+        <section class="stack-overview">
+
+            <div>
+                <span class="section-label">FUNDAMENTAL PRINCIPLE</span>
+
+                <h2>Last In, First Out (LIFO)</h2>
+
+                <p>
+                    A stack is a linear data structure where the last
+                    element added is the first element removed.
+                    Insertion and deletion both take place at the top.
+                </p>
+            </div>
+
+            <div class="lifo-badge">LIFO</div>
+
+        </section>
+
+
+        <!-- STACK STATISTICS -->
+        <section class="stack-stats">
+
+            <article class="stat-card">
+                <span>Total Elements</span>
+                <strong id="stackSize">0</strong>
+            </article>
+
+            <article class="stat-card">
+                <span>Top Element</span>
+                <strong id="topElement">—</strong>
+            </article>
+
+            <article class="stat-card">
+                <span>Stack Status</span>
+                <strong id="stackStatus">Empty</strong>
+            </article>
+
+        </section>
+
+
+        <!-- MAIN STACK WORKSPACE -->
+        <section class="stack-workspace">
+
+
+            <!-- STACK CONTROLS -->
+            <div class="stack-controls-panel">
+
+                <div class="section-heading">
+
+                    <span class="section-label">
+                        INTERACTIVE CONTROLS
+                    </span>
+
+                    <h2>Stack Operations</h2>
+
+                    <p>
+                        Choose an operation to interact with the stack.
+                    </p>
+
+                </div>
+
+
+                <!-- PUSH INPUT -->
+                <div class="push-control">
+
+                    <label for="stackInput">
+                        Element to Push
+                    </label>
+
+                    <div class="input-group">
+
+                        <input
+                            type="text"
+                            id="stackInput"
+                            placeholder="Enter an element..."
+                            maxlength="20"
+                            autocomplete="off"
+                        >
+
+                        <button
+                            type="button"
+                            id="pushBtn"
+                            class="primary-btn"
+                        >
+                            Push
+                        </button>
+
+                    </div>
+
+                </div>
+
+
+                <!-- STACK OPERATION BUTTONS -->
+                <div class="operation-buttons">
+
+                    <button
+                        type="button"
+                        id="popBtn"
+                        class="operation-btn"
+                    >
+                        <span>↓</span>
+                        <strong>Pop</strong>
+                        <small>Remove top element</small>
+                    </button>
+
+
+                    <button
+                        type="button"
+                        id="peekBtn"
+                        class="operation-btn"
+                    >
+                        <span>◎</span>
+                        <strong>Peek</strong>
+                        <small>View top element</small>
+                    </button>
+
+
+                    <button
+                        type="button"
+                        id="displayBtn"
+                        class="operation-btn"
+                    >
+                        <span>☷</span>
+                        <strong>Display</strong>
+                        <small>View all elements</small>
+                    </button>
+
+
+                    <button
+                        type="button"
+                        id="checkEmptyBtn"
+                        class="operation-btn"
+                    >
+                        <span>?</span>
+                        <strong>Check Empty</strong>
+                        <small>Check stack status</small>
+                    </button>
+
+                </div>
+
+
+                <!-- RESET BUTTON -->
+                <button
+                    type="button"
+                    id="resetStackBtn"
+                    class="reset-btn"
+                >
+                    Reset Stack
+                </button>
+
+
+                <!-- OPERATION MESSAGE -->
+                <div
+                    id="stackMessage"
+                    class="stack-message"
+                    role="status"
+                    aria-live="polite"
+                >
+                    Welcome! Your stack is currently empty.
+                </div>
+
+            </div>
+
+
+            <!-- STACK VISUALIZATION -->
+            <div class="stack-visual-panel">
+
+                <div class="section-heading">
+
+                    <span class="section-label">
+                        LIVE VISUALIZATION
+                    </span>
+
+                    <h2>Stack Representation</h2>
+
+                    <p>
+                        New elements appear at the top of the stack.
+                    </p>
+
+                </div>
+
+
+                <div class="stack-visualization">
+
+                    <div class="stack-top-label">
+
+                        <span>TOP OF STACK</span>
+
+                        <span class="top-indicator">
+                            ← TOP
+                        </span>
+
+                    </div>
+
+
+                    <!-- JAVASCRIPT RENDERS STACK ELEMENTS HERE -->
+                    <div
+                        id="stackContainer"
+                        class="stack-container"
+                        aria-live="polite"
+                        aria-label="Stack visualization"
+                    >
+
+                        <div class="empty-stack">
+
+                            <span>∅</span>
+
+                            <p>Stack is empty</p>
+
+                            <small>
+                                Push an element to begin
+                            </small>
+
+                        </div>
+
+                    </div>
+
+
+                    <div class="stack-base"></div>
+
+
+                    <div class="stack-bottom-label">
+                        BOTTOM OF STACK
+                    </div>
+
+                </div>
+
+
+                <!-- VISUALIZATION LEGEND -->
+                <div class="stack-legend">
+
+                    <span>
+                        <i class="legend-dot top-dot"></i>
+                        Top Element
+                    </span>
+
+                    <span>
+                        <i class="legend-dot normal-dot"></i>
+                        Stack Element
+                    </span>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- STACK DETAILS -->
+        <section class="stack-details">
+
+
+            <!-- STACK CONTENTS -->
+            <div class="detail-panel">
+
+                <div class="section-heading">
+
+                    <span class="section-label">
+                        OPERATION OUTPUT
+                    </span>
+
+                    <h2>Stack Contents</h2>
+
+                </div>
+
+                <div
+                    id="stackContents"
+                    class="stack-contents"
+                    aria-live="polite"
+                >
+                    <p>Your stack contents will appear here.</p>
+                </div>
+
+            </div>
+
+
+            <!-- OPERATION EXPLANATION -->
+            <div class="detail-panel">
+
+                <div class="section-heading">
+
+                    <span class="section-label">
+                        LEARNING PANEL
+                    </span>
+
+                    <h2>Operation Explanation</h2>
+
+                </div>
+
+                <div
+                    id="operationExplanation"
+                    class="operation-explanation"
+                    aria-live="polite"
+                >
+
+                    <h3>Ready to begin</h3>
+
+                    <p>
+                        Select Push, Pop, Peek, Display or Check Empty
+                        to learn how each stack operation works.
+                    </p>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- OPERATION HISTORY -->
+        <section class="stack-history-panel">
+
+            <div class="section-heading">
+
+                <span class="section-label">
+                    ACTIVITY TRACKER
+                </span>
+
+                <h2>Operation History</h2>
+
+            </div>
+
+
+            <div class="table-wrapper">
+
+                <table class="stack-history-table">
+
+                    <thead>
+
+                        <tr>
+                            <th>#</th>
+                            <th>Operation</th>
+                            <th>Element</th>
+                            <th>Result</th>
+                        </tr>
+
+                    </thead>
+
+
+                    <tbody id="stackHistoryBody">
+
+                        <tr>
+                            <td colspan="4">
+                                No operations performed yet.
+                            </td>
+                        </tr>
+
+                    </tbody>
+
+                </table>
+
+            </div>
+
+        </section>
+
+
+        <!-- TIME COMPLEXITY -->
+        <section class="stack-complexity-panel">
+
+            <div class="section-heading">
+
+                <span class="section-label">
+                    ALGORITHM ANALYSIS
+                </span>
+
+                <h2>Time Complexity</h2>
+
+            </div>
+
+
+            <div class="complexity-grid">
+
+
+                <article class="complexity-card">
+
+                    <h3>Push</h3>
+
+                    <strong>O(1)</strong>
+
+                    <p>
+                        Add an element to the top.
+                    </p>
+
+                </article>
+
+
+                <article class="complexity-card">
+
+                    <h3>Pop</h3>
+
+                    <strong>O(1)</strong>
+
+                    <p>
+                        Remove the top element.
+                    </p>
+
+                </article>
+
+
+                <article class="complexity-card">
+
+                    <h3>Peek</h3>
+
+                    <strong>O(1)</strong>
+
+                    <p>
+                        Access the top element.
+                    </p>
+
+                </article>
+
+
+                <article class="complexity-card">
+
+                    <h3>Display</h3>
+
+                    <strong>O(n)</strong>
+
+                    <p>
+                        Visit all stack elements.
+                    </p>
+
+                </article>
+
+
+                <article class="complexity-card">
+
+                    <h3>Check Empty</h3>
+
+                    <strong>O(1)</strong>
+
+                    <p>
+                        Check whether the stack is empty.
+                    </p>
+
+                </article>
+
+            </div>
+
+
+            <!-- SPACE COMPLEXITY -->
+            <div class="space-complexity">
+
+                <strong>Space Complexity: O(n)</strong>
+
+                <p>
+                    A stack containing n elements requires memory
+                    proportional to the number of stored elements.
+                </p>
+
+            </div>
+
+        </section>
+
+
+        <!-- PAGE FOOTER -->
+        <footer class="stack-footer">
+
+            <p>
+                DSA – Data Stack and Algorithm |
+                Stack Data Structure
+            </p>
+
+        </footer>
+
+    </main>
+
+
+    <!-- STACK JAVASCRIPT -->
+    <script src="/static/js/stack.js"></script>
+
+</body>
+</html>

@@ -1,0 +1,308 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#071b3a">
+
+    <title>Tower of Hanoi | DSA</title>
+
+    <link rel="stylesheet" href="/static/css/style.css">
+    <link rel="stylesheet" href="/static/css/tower_of_hanoi.css">
+</head>
+
+<body class="hanoi-page">
+
+    <main class="hanoi-workspace">
+
+        <!-- HEADER -->
+        <header class="hanoi-header">
+            <div>
+                <p class="hanoi-eyebrow">DSA / ALGORITHM MODULE</p>
+                <h1>Tower of <span>Hanoi</span></h1>
+                <p>Explore recursive problem-solving through interactive visualization.</p>
+            </div>
+
+            <a href="/" class="back-dashboard">← Back to Dashboard</a>
+        </header>
+
+        <!-- INTRODUCTION -->
+        <section class="hanoi-intro">
+            <div>
+                <span class="intro-label">RECURSIVE ALGORITHM</span>
+                <h2>Move the disks. Understand the recursion.</h2>
+                <p>
+                    Move all disks from Rod A to Rod C.
+                    Only one disk can be moved at a time, and a larger
+                    disk cannot be placed on a smaller disk.
+                </p>
+            </div>
+        </section>
+
+        <!-- CONTROLS -->
+        <section class="hanoi-controls">
+
+            <div class="control-group">
+                <label for="diskCount">NUMBER OF DISKS</label>
+
+                <select id="diskCount">
+                    <option value="3">3 Disks</option>
+                    <option value="4" selected>4 Disks</option>
+                    <option value="5">5 Disks</option>
+                    <option value="6">6 Disks</option>
+                    <option value="7">7 Disks</option>
+                    <option value="8">8 Disks</option>
+                </select>
+            </div>
+
+            <div class="control-group">
+                <label for="playbackSpeed">PLAYBACK SPEED</label>
+
+                <select id="playbackSpeed">
+                    <option value="slow">Slow</option>
+                    <option value="normal" selected>Normal</option>
+                    <option value="fast">Fast</option>
+                </select>
+            </div>
+
+            <button id="startBtn" class="hanoi-button primary">
+                ▶ Start
+            </button>
+
+            <button id="previousBtn" class="hanoi-button">
+                ← Previous
+            </button>
+
+            <button id="nextBtn" class="hanoi-button">
+                Next Move →
+            </button>
+
+            <button id="resetBtn" class="hanoi-button danger">
+                ↻ Reset
+            </button>
+
+        </section>
+
+        <!-- STATISTICS -->
+        <section class="hanoi-stats">
+
+            <article>
+                <span>TOTAL MOVES</span>
+                <strong id="totalMoves">15</strong>
+            </article>
+
+            <article>
+                <span>CURRENT MOVE</span>
+                <strong id="currentMove">0</strong>
+            </article>
+
+            <article>
+                <span>DISKS</span>
+                <strong id="diskDisplay">4</strong>
+            </article>
+
+            <article>
+                <span>STATUS</span>
+                <strong id="statusDisplay">Ready</strong>
+            </article>
+
+        </section>
+
+        <!-- VISUALIZATION -->
+        <section class="visualizer-card">
+
+            <div class="visualizer-heading">
+                <div>
+                    <h2>Algorithm Visualization</h2>
+                    <p>Watch how the disks move between the three rods.</p>
+                </div>
+
+                <span class="live-indicator">● LIVE SIMULATION</span>
+            </div>
+
+            <div class="rods-area" id="rodsArea">
+
+                <div class="rod-container">
+                    <div class="rod" id="rodA"></div>
+                    <h3>ROD A</h3>
+                    <span>Source</span>
+                </div>
+
+                <div class="rod-container">
+                    <div class="rod" id="rodB"></div>
+                    <h3>ROD B</h3>
+                    <span>Auxiliary</span>
+                </div>
+
+                <div class="rod-container">
+                    <div class="rod" id="rodC"></div>
+                    <h3>ROD C</h3>
+                    <span>Destination</span>
+                </div>
+
+            </div>
+
+            <!-- PROGRESS -->
+            <div class="progress-section">
+
+                <div class="progress-label">
+                    <span>PROGRESS</span>
+                    <strong id="progressText">0%</strong>
+                </div>
+
+                <div class="progress-track">
+                    <div id="progressBar"></div>
+                </div>
+
+            </div>
+
+        </section>
+
+        <!-- LEARNING PANELS -->
+        <section class="learning-grid">
+
+            <article class="learning-card">
+                <h2>Current Step Explanation</h2>
+
+                <p id="stepExplanation">
+                    Select your number of disks and press Start to begin.
+                </p>
+            </article>
+
+            <article class="learning-card">
+                <h2>Recursive Call Explanation</h2>
+
+                <p id="recursionExplanation">
+                    The algorithm will explain how smaller problems
+                    are solved through recursion as the simulation progresses.
+                </p>
+            </article>
+
+        </section>
+
+        <!-- MOVE HISTORY -->
+        <section class="learning-card move-history-card">
+
+            <div class="history-heading">
+
+                <div>
+                    <h2>Move History</h2>
+                    <p>Track every disk movement during the simulation.</p>
+                </div>
+
+                <span id="historyCount">0 Moves</span>
+
+            </div>
+
+            <div class="history-table-wrapper">
+
+                <table class="history-table">
+
+                    <thead>
+                        <tr>
+                            <th>MOVE</th>
+                            <th>DISK</th>
+                            <th>FROM</th>
+                            <th>TO</th>
+                            <th>STATUS</th>
+                        </tr>
+                    </thead>
+
+                    <tbody id="moveHistoryBody">
+
+                        <tr>
+                            <td colspan="5" class="empty-history">
+                                No moves yet. Start the simulation to view move history.
+                            </td>
+                        </tr>
+
+                    </tbody>
+
+                </table>
+
+            </div>
+
+        </section>
+
+        <!-- COMPLETION CELEBRATION -->
+        <section
+            class="completion-overlay"
+            id="completionOverlay"
+            hidden
+            aria-hidden="true"
+            role="dialog"
+            aria-labelledby="completionTitle"
+            aria-modal="true"
+        >
+
+            <div class="completion-card">
+
+                <div class="completion-icon">🏆</div>
+
+                <p class="completion-eyebrow">ALGORITHM COMPLETED</p>
+
+                <h2 id="completionTitle">
+                    Congratulations!
+                </h2>
+
+                <p class="completion-message">
+                    You successfully moved all the disks from Rod A to Rod C.
+                    Excellent work!
+                </p>
+
+                <div class="completion-stats">
+
+                    <div>
+                        <span>YOUR TOTAL MOVES</span>
+                        <strong id="completionMoves">0</strong>
+                    </div>
+
+                    <div>
+                        <span>MINIMUM REQUIRED</span>
+                        <strong id="completionMinimum">0</strong>
+                    </div>
+
+                </div>
+
+                <p class="completion-note" id="completionNote">
+                    You have successfully completed the Tower of Hanoi challenge.
+                </p>
+
+                <div class="completion-actions">
+
+                    <button
+                        type="button"
+                        id="playAgainBtn"
+                        class="hanoi-button primary"
+                    >
+                        ↻ Play Again
+                    </button>
+
+                    <button
+                        type="button"
+                        id="closeCompletionBtn"
+                        class="hanoi-button"
+                    >
+                        Close
+                    </button>
+
+                </div>
+
+            </div>
+
+        </section>
+
+        <!-- FOOTER -->
+        <footer class="hanoi-footer">
+            DSA – Data Stack and Algorithm
+
+            <span>Learn • Visualize • Excel</span>
+        </footer>
+
+    </main>
+
+    <script src="/static/js/tower_of_hanoi.js"></script>
+
+</body>
+</html>

@@ -1,0 +1,297 @@
+
+/* ========================================
+   DSA SETTINGS PAGE
+======================================== */
+
+.settings-page {
+    margin: 0;
+    min-height: 100vh;
+    background: #f5f6f8;
+    color: #20283a;
+    font-family: Arial, Helvetica, sans-serif;
+}
+
+.settings-header {
+    padding: 28px 8% 75px;
+    background: linear-gradient(135deg, #101a30, #1c2c49);
+    color: #ffffff;
+}
+
+.settings-back {
+    display: inline-block;
+    color: #e1c58d;
+    text-decoration: none;
+    font-size: 14px;
+    font-weight: 600;
+    transition: 0.3s;
+}
+
+.settings-back:hover {
+    color: #ffffff;
+    transform: translateX(-4px);
+}
+
+.settings-heading {
+    max-width: 850px;
+    margin: 70px auto 0;
+    text-align: center;
+}
+
+.settings-heading > span {
+    color: #c6a15b;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 2px;
+}
+
+.settings-heading h1 {
+    margin: 18px 0 10px;
+    font-size: clamp(35px, 6vw, 55px);
+}
+
+.settings-heading h1 strong {
+    color: #c6a15b;
+}
+
+.settings-heading p {
+    color: #d1d8e3;
+    font-size: 15px;
+}
+
+.settings-container {
+    position: relative;
+    z-index: 2;
+    width: min(900px, 88%);
+    margin: -30px auto 0;
+}
+
+.settings-card {
+    margin-bottom: 22px;
+    padding: 32px;
+    background: #ffffff;
+    border: 1px solid #e9ebef;
+    border-radius: 12px;
+    box-shadow: 0 8px 30px rgba(20, 35, 60, 0.045);
+}
+
+.settings-card-heading {
+    margin-bottom: 15px;
+}
+
+.settings-icon {
+    display: inline-grid;
+    place-items: center;
+    width: 38px;
+    height: 38px;
+    background: #17243b;
+    border-radius: 8px;
+    color: #e4c68b;
+    font-size: 13px;
+    font-weight: 700;
+}
+
+.settings-card-heading h2 {
+    margin: 15px 0 6px;
+    color: #17243b;
+    font-size: 22px;
+}
+
+.settings-card-heading p {
+    margin: 0;
+    color: #788397;
+    font-size: 13px;
+}
+
+.setting-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 20px;
+    padding: 22px 0;
+    border-top: 1px solid #edf0f4;
+}
+
+.setting-row h3 {
+    margin: 0 0 7px;
+    color: #26334a;
+    font-size: 15px;
+}
+
+.setting-row p {
+    margin: 0;
+    color: #7a8495;
+    font-size: 13px;
+    line-height: 1.6;
+}
+
+.setting-row select {
+    min-width: 155px;
+    padding: 11px 13px;
+    border: 1px solid #dce1e8;
+    border-radius: 6px;
+    background: #ffffff;
+    color: #26334a;
+    font-size: 13px;
+    outline: none;
+}
+
+.setting-row select:focus {
+    border-color: #c6a15b;
+}
+
+/* Toggle switch */
+
+.switch {
+    position: relative;
+    display: inline-block;
+    flex-shrink: 0;
+    width: 48px;
+    height: 25px;
+}
+
+.switch input {
+    width: 0;
+    height: 0;
+    opacity: 0;
+}
+
+.switch-slider {
+    position: absolute;
+    inset: 0;
+    cursor: pointer;
+    background: #cbd1da;
+    border-radius: 30px;
+    transition: 0.3s;
+}
+
+.switch-slider::before {
+    content: "";
+    position: absolute;
+    width: 19px;
+    height: 19px;
+    left: 3px;
+    top: 3px;
+    background: #ffffff;
+    border-radius: 50%;
+    transition: 0.3s;
+}
+
+.switch input:checked + .switch-slider {
+    background: #c6a15b;
+}
+
+.switch input:checked + .switch-slider::before {
+    transform: translateX(23px);
+}
+
+.switch input:focus-visible + .switch-slider {
+    outline: 3px solid rgba(198, 161, 91, 0.35);
+    outline-offset: 3px;
+}
+
+/* Buttons */
+
+.save-button,
+.reset-button {
+    padding: 12px 18px;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+    font-size: 13px;
+    font-weight: 700;
+    transition: 0.3s;
+}
+
+.save-button {
+    background: #c6a15b;
+    color: #17243b;
+}
+
+.save-button:hover {
+    background: #e1c58d;
+    transform: translateY(-2px);
+}
+
+.reset-button {
+    background: #edf0f4;
+    color: #26334a;
+}
+
+.reset-button:hover {
+    background: #dce1e8;
+}
+
+.settings-message {
+    min-height: 20px;
+    margin: 5px 0 0;
+    color: #247a4b;
+    font-size: 13px;
+    font-weight: 600;
+}
+
+.settings-footer-card {
+    padding: 35px 25px;
+    margin-bottom: 35px;
+    background: linear-gradient(135deg, #101a30, #1c2c49);
+    border-radius: 12px;
+    color: #ffffff;
+    text-align: center;
+}
+
+.settings-footer-card h2 {
+    color: #e1c58d;
+    font-size: 17px;
+    letter-spacing: 1px;
+}
+
+.settings-footer-card p {
+    color: #cbd3df;
+    font-size: 12px;
+}
+
+.settings-footer-card a {
+    display: inline-block;
+    margin-top: 10px;
+    color: #ffffff;
+    font-size: 13px;
+    text-decoration: none;
+}
+
+.settings-footer-card a:hover {
+    color: #e1c58d;
+}
+
+/* Responsive design */
+
+@media (max-width: 600px) {
+    .settings-header {
+        padding: 22px 6% 65px;
+    }
+
+    .settings-heading {
+        margin-top: 55px;
+    }
+
+    .settings-container {
+        width: 92%;
+    }
+
+    .settings-card {
+        padding: 23px 18px;
+    }
+
+    .setting-row {
+        align-items: flex-start;
+        flex-direction: column;
+        gap: 14px;
+    }
+
+    .setting-row select {
+        width: 100%;
+    }
+
+    .save-button,
+    .reset-button {
+        width: 100%;
+    }
+}

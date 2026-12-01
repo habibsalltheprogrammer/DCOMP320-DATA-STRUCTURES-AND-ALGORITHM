@@ -1,0 +1,273 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dijkstra's Algorithm | DSA</title>
+
+    <link rel="stylesheet" href="/static/css/style.css">
+    <link rel="stylesheet" href="/static/css/dijkstra_algorithm.css">
+</head>
+<body>
+
+<div class="module-container">
+
+    <header class="module-header">
+        <a href="/" class="back-link">← Back to Dashboard</a>
+        <div class="module-label">DATA STRUCTURES & ALGORITHMS</div>
+        <h1>Dijkstra's Algorithm</h1>
+        <p>
+            Explore how Dijkstra's algorithm finds the shortest paths
+            between vertices in a weighted graph.
+        </p>
+    </header>
+
+    <main>
+
+        <section class="dijkstra-overview">
+            <div>
+                <span class="section-tag">SHORTEST PATH ALGORITHM</span>
+                <h2>Find the Shortest Route</h2>
+                <p>
+                    Select a graph, choose a starting vertex, and watch
+                    how the algorithm calculates the shortest distances.
+                </p>
+            </div>
+        </section>
+
+        <!-- GRAPH CONFIGURATION -->
+        <section class="dijkstra-panel">
+            <div class="section-heading">
+                <h2>Graph Configuration</h2>
+                <p>Choose which weighted graph to explore.</p>
+            </div>
+
+            <div class="configuration-grid">
+
+                <div class="form-group">
+                    <label for="graphSelect">Select Graph</label>
+                    <select id="graphSelect">
+                        <option value="graph1">Graph 1</option>
+                        <option value="graph2">Graph 2</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label for="startVertex">Starting Vertex</label>
+                    <select id="startVertex"></select>
+                </div>
+
+                <div class="form-group">
+                    <label for="destinationVertex">Destination Vertex</label>
+                    <select id="destinationVertex"></select>
+                </div>
+
+                <div class="form-group">
+                    <label for="dijkstraSpeed">Animation Speed</label>
+                    <select id="dijkstraSpeed">
+                        <option value="slow">Slow</option>
+                        <option value="normal" selected>Normal</option>
+                        <option value="fast">Fast</option>
+                    </select>
+                </div>
+
+            </div>
+
+            <div class="control-buttons">
+                <button id="startDijkstraBtn" class="primary-btn">
+                    Start Algorithm
+                </button>
+
+                <button id="nextDijkstraBtn" class="secondary-btn">
+                    Next Step
+                </button>
+
+                <button id="resetDijkstraBtn" class="reset-btn">
+                    Reset
+                </button>
+            </div>
+        </section>
+
+        <!-- ALGORITHM STATISTICS -->
+        <section class="dijkstra-stats">
+
+            <div class="stat-card">
+                <span>Current Vertex</span>
+                <strong id="currentVertex">—</strong>
+            </div>
+
+            <div class="stat-card">
+                <span>Visited Vertices</span>
+                <strong id="visitedCount">0</strong>
+            </div>
+
+            <div class="stat-card">
+                <span>Current Distance</span>
+                <strong id="currentDistance">—</strong>
+            </div>
+
+            <div class="stat-card">
+                <span>Execution Progress</span>
+                <strong id="executionProgress">0%</strong>
+            </div>
+
+        </section>
+
+        <!-- GRAPH VISUALIZATION -->
+        <section class="dijkstra-panel">
+
+            <div class="section-heading">
+                <h2>Weighted Graph Visualization</h2>
+                <p>
+                    Watch vertices and weighted connections as the
+                    algorithm explores the graph.
+                </p>
+            </div>
+
+            <div class="graph-legend">
+                <span><i class="legend-dot unvisited"></i> Unvisited</span>
+                <span><i class="legend-dot active"></i> Current Vertex</span>
+                <span><i class="legend-dot visited"></i> Visited</span>
+                <span><i class="legend-dot shortest"></i> Shortest Path</span>
+            </div>
+
+            <div id="dijkstraGraph" class="graph-visualization">
+                <div class="graph-placeholder">
+                    Select a graph to display its visualization.
+                </div>
+            </div>
+
+        </section>
+
+        <!-- EXECUTION EXPLANATION -->
+        <section class="dijkstra-panel">
+
+            <div class="section-heading">
+                <h2>Algorithm Execution</h2>
+                <p>Understand what happens at each step.</p>
+            </div>
+
+            <div class="execution-progress">
+                <div class="progress-track">
+                    <div id="dijkstraProgressBar"></div>
+                </div>
+            </div>
+
+            <div class="execution-information">
+                <span id="stepNumber">Step 0</span>
+                <h3 id="stepTitle">Ready to begin</h3>
+                <p id="stepExplanation">
+                    Select a graph and starting vertex, then click
+                    Start Algorithm to begin.
+                </p>
+            </div>
+
+        </section>
+
+        <!-- DISTANCE TABLE -->
+        <section class="dijkstra-panel">
+
+            <div class="section-heading">
+                <h2>Shortest Distance Table</h2>
+                <p>
+                    The table shows the shortest known distance from
+                    the starting vertex to every other vertex.
+                </p>
+            </div>
+
+            <div class="table-wrapper">
+                <table class="dijkstra-table">
+                    <thead>
+                        <tr>
+                            <th>Vertex</th>
+                            <th>Shortest Distance</th>
+                            <th>Previous Vertex</th>
+                            <th>Status</th>
+                        </tr>
+                    </thead>
+
+                    <tbody id="distanceTableBody">
+                        <tr>
+                            <td colspan="4">
+                                Run the algorithm to see the results.
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+        </section>
+
+        <!-- SHORTEST PATH RESULT -->
+        <section class="dijkstra-panel">
+
+            <div class="section-heading">
+                <h2>Shortest Path Result</h2>
+                <p>
+                    View the reconstructed shortest route between
+                    your selected starting and destination vertices.
+                </p>
+            </div>
+
+            <div class="shortest-path-result">
+
+                <div class="path-display">
+                    <span>SHORTEST ROUTE</span>
+                    <h3 id="shortestPath">—</h3>
+                </div>
+
+                <div class="path-cost">
+                    <span>TOTAL COST</span>
+                    <strong id="shortestPathCost">—</strong>
+                </div>
+
+            </div>
+
+        </section>
+
+        <!-- COMPLEXITY -->
+        <section class="dijkstra-panel complexity-panel">
+
+            <div class="section-heading">
+                <h2>Algorithm Complexity</h2>
+                <p>Understand the computational requirements.</p>
+            </div>
+
+            <div class="complexity-grid">
+
+                <div class="complexity-card">
+                    <span>Time Complexity</span>
+                    <strong>O(V²)</strong>
+                    <p>
+                        This implementation repeatedly searches
+                        unvisited vertices for the smallest distance.
+                    </p>
+                </div>
+
+                <div class="complexity-card">
+                    <span>Space Complexity</span>
+                    <strong>O(V)</strong>
+                    <p>
+                        Distance, predecessor, and unvisited collections
+                        store information about the vertices.
+                    </p>
+                </div>
+
+            </div>
+
+        </section>
+
+    </main>
+
+    <footer class="module-footer">
+        <p>DSA – DATA STACK AND ALGORITHM</p>
+        <span>DCOMP320 | Data Structures & Algorithms</span>
+    </footer>
+
+</div>
+
+<script src="/static/js/dijkstra_algorithm.js"></script>
+
+</body>
+</html>

@@ -1,0 +1,521 @@
+
+/* =========================================
+   BINARY TREE TRAVERSAL VISUALIZER
+========================================= */
+
+.binary-tree-page {
+    padding-bottom: 50px;
+}
+
+/* MODULE HEADER */
+
+.binary-tree-page .module-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 20px;
+    margin-bottom: 30px;
+}
+
+.binary-tree-page .eyebrow {
+    color: #c6a15b;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 2px;
+}
+
+.binary-tree-page .module-header h1 {
+    font-size: clamp(26px, 4vw, 38px);
+    margin: 8px 0;
+}
+
+.binary-tree-page .module-description,
+.binary-tree-page .section-heading p {
+    color: #9298a5;
+    line-height: 1.6;
+}
+
+.module-badge {
+    background: rgba(198, 161, 91, 0.12);
+    color: #c6a15b;
+    border: 1px solid rgba(198, 161, 91, 0.35);
+    border-radius: 8px;
+    padding: 12px 18px;
+    font-weight: 700;
+    white-space: nowrap;
+}
+
+/* INFORMATION CARDS */
+
+.tree-information {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 16px;
+    margin-bottom: 30px;
+}
+
+.info-card,
+.current-node-card,
+.complexity-card {
+    background: #ffffff;
+    border: 1px solid #e7e9ee;
+    border-radius: 12px;
+    padding: 20px;
+}
+
+.info-card span,
+.current-node-card span,
+.complexity-card span {
+    display: block;
+    color: #858b98;
+    font-size: 13px;
+    margin-bottom: 10px;
+}
+
+.info-card strong {
+    color: #151515;
+    font-size: 19px;
+}
+
+/* SECTION HEADINGS */
+
+.tree-visualization-section,
+.traversal-controls,
+.traversal-results,
+.algorithm-explanation,
+.complexity-section {
+    background: #ffffff;
+    border: 1px solid #e7e9ee;
+    border-radius: 14px;
+    padding: 24px;
+    margin-bottom: 25px;
+}
+
+.section-heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 22px;
+}
+
+.section-heading h2 {
+    color: #171717;
+    font-size: 21px;
+    margin: 0 0 7px;
+}
+
+.section-heading p {
+    font-size: 13px;
+    margin: 0;
+}
+
+/* TREE VISUALIZATION */
+
+.tree-visualization {
+    position: relative;
+    width: 100%;
+    min-width: 650px;
+    height: 490px;
+    overflow: auto;
+    background: #f8f9fb;
+    border: 1px solid #e9ebef;
+    border-radius: 12px;
+}
+
+#treeConnections {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    overflow: visible;
+}
+
+#treeNodes {
+    position: absolute;
+    inset: 0;
+}
+
+.tree-node {
+    position: absolute;
+    width: 38px;
+    height: 38px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: #ffffff;
+    color: #202938;
+    border: 2px solid #c6a15b;
+    border-radius: 50%;
+    font-size: 12px;
+    font-weight: 700;
+    transform: translate(-50%, -50%);
+    transition: background 0.25s, color 0.25s, box-shadow 0.25s;
+    z-index: 2;
+}
+
+.tree-node.active {
+    background: #c6a15b;
+    color: #ffffff;
+    box-shadow: 0 0 0 7px rgba(198, 161, 91, 0.2);
+    transform: translate(-50%, -50%) scale(1.15);
+}
+
+.tree-node.visited {
+    background: #173b63;
+    color: #ffffff;
+    border-color: #173b63;
+}
+
+.tree-edge {
+    stroke: #cbd0d8;
+    stroke-width: 2;
+}
+
+/* LEGEND */
+
+.tree-legend {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 25px;
+    margin-top: 20px;
+    color: #626a78;
+    font-size: 13px;
+}
+
+.tree-legend span {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.legend-dot {
+    width: 11px;
+    height: 11px;
+    border-radius: 50%;
+}
+
+.legend-dot.unvisited {
+    background: #ffffff;
+    border: 2px solid #c6a15b;
+}
+
+.legend-dot.active {
+    background: #c6a15b;
+}
+
+.legend-dot.visited {
+    background: #173b63;
+}
+
+/* TRAVERSAL BUTTONS */
+
+.traversal-methods {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 12px;
+    margin-bottom: 22px;
+}
+
+.traversal-btn {
+    padding: 13px 10px;
+    border: 1px solid #dfe2e8;
+    border-radius: 8px;
+    background: #ffffff;
+    color: #333b49;
+    font-weight: 600;
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+.traversal-btn:hover {
+    border-color: #c6a15b;
+}
+
+.traversal-btn.active {
+    background: #173b63;
+    border-color: #173b63;
+    color: #ffffff;
+}
+
+.traversal-description {
+    background: #f8f6f1;
+    border-left: 4px solid #c6a15b;
+    border-radius: 6px;
+    padding: 16px 18px;
+    margin-bottom: 20px;
+}
+
+.traversal-description h3 {
+    margin: 0 0 6px;
+    color: #202938;
+    font-size: 16px;
+}
+
+.traversal-description p {
+    margin: 0;
+    color: #98733c;
+    font-weight: 700;
+}
+
+.traversal-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+}
+
+.traversal-actions button {
+    padding: 12px 22px;
+    border: none;
+    border-radius: 7px;
+    background: #173b63;
+    color: #ffffff;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.traversal-actions button:hover {
+    opacity: 0.88;
+}
+
+#resetTraversalBtn {
+    background: #e9edf2;
+    color: #263345;
+}
+
+.speed-control {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-top: 22px;
+    color: #555e6c;
+    font-size: 13px;
+}
+
+.speed-control select {
+    padding: 9px 13px;
+    border: 1px solid #dfe2e8;
+    border-radius: 7px;
+    background: #ffffff;
+}
+
+/* PROGRESS */
+
+.progress-information {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 10px;
+    color: #555e6c;
+    font-size: 13px;
+    font-weight: 600;
+}
+
+.progress-track {
+    height: 9px;
+    background: #edf0f4;
+    border-radius: 20px;
+    overflow: hidden;
+    margin-bottom: 25px;
+}
+
+#treeProgressBar {
+    height: 100%;
+    width: 0%;
+    background: #c6a15b;
+    border-radius: 20px;
+    transition: width 0.3s;
+}
+
+/* RESULTS */
+
+.result-box {
+    background: #f8f9fb;
+    border: 1px solid #e8ebef;
+    border-radius: 10px;
+    padding: 20px;
+}
+
+.result-box h3 {
+    color: #202938;
+    font-size: 15px;
+    margin: 0 0 15px;
+}
+
+#traversalOutput {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    color: #7a8290;
+    line-height: 2;
+}
+
+.result-node {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 34px;
+    height: 34px;
+    padding: 0 8px;
+    border-radius: 6px;
+    background: #173b63;
+    color: #ffffff;
+    font-weight: 700;
+    font-size: 13px;
+}
+
+.current-node-card {
+    display: inline-block;
+    min-width: 150px;
+    margin-top: 18px;
+}
+
+.current-node-card strong {
+    font-size: 28px;
+    color: #c6a15b;
+}
+
+/* EXPLANATION */
+
+.explanation-box {
+    background: #f8f9fb;
+    border: 1px solid #e8ebef;
+    border-radius: 10px;
+    padding: 20px;
+    color: #505968;
+    line-height: 1.8;
+}
+
+/* COMPLEXITY */
+
+.complexity-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 16px;
+}
+
+.complexity-card strong {
+    display: block;
+    color: #c6a15b;
+    font-size: 30px;
+    margin-bottom: 10px;
+}
+
+.complexity-card p {
+    color: #737b89;
+    font-size: 13px;
+    line-height: 1.6;
+    margin: 0;
+}
+
+/* DASHBOARD FOOTER AND NAVIGATION */
+
+.binary-tree-page .module-footer {
+    position: relative;
+    z-index: 20;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 15px;
+    margin-top: 40px;
+    padding: 25px 15px;
+    text-align: center;
+    pointer-events: auto;
+}
+
+.binary-tree-page .back-link {
+    position: relative;
+    z-index: 21;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    padding: 12px 22px;
+    border: 1px solid #c6a15b;
+    border-radius: 8px;
+    background: #173b63;
+    color: #ffffff;
+    font-size: 14px;
+    font-weight: 600;
+    text-decoration: none;
+    cursor: pointer;
+    pointer-events: auto;
+    transition: background 0.2s ease, color 0.2s ease;
+}
+
+.binary-tree-page .back-link:hover {
+    background: #c6a15b;
+    color: #071b3a;
+    text-decoration: none;
+}
+
+.binary-tree-page .back-link:focus-visible {
+    outline: 3px solid rgba(198, 161, 91, 0.5);
+    outline-offset: 4px;
+}
+
+.binary-tree-page .module-footer p {
+    margin: 0;
+    color: #9298a5;
+    font-size: 12px;
+}
+
+/* RESPONSIVE DESIGN */
+
+@media (max-width: 800px) {
+
+    .tree-information {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .traversal-methods {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .tree-visualization {
+        overflow-x: auto;
+    }
+}
+
+@media (max-width: 550px) {
+
+    .binary-tree-page .module-header {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    .tree-information {
+        grid-template-columns: 1fr 1fr;
+        gap: 10px;
+    }
+
+    .info-card {
+        padding: 14px;
+    }
+
+    .info-card strong {
+        font-size: 15px;
+    }
+
+    .tree-visualization-section,
+    .traversal-controls,
+    .traversal-results,
+    .algorithm-explanation,
+    .complexity-section {
+        padding: 16px;
+    }
+
+    .complexity-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .traversal-actions button {
+        flex: 1;
+    }
+
+    .binary-tree-page .back-link {
+        width: 100%;
+        max-width: 260px;
+    }
+}

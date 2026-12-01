@@ -1,0 +1,309 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Prim's Algorithm | DSA</title>
+
+    <!-- Global stylesheet -->
+    <link rel="stylesheet" href="/static/css/style.css">
+
+    <!-- Prim's Algorithm stylesheet -->
+    <link rel="stylesheet" href="/static/css/prim_algorithm.css">
+</head>
+
+<body>
+
+    <main class="prim-page">
+
+        <!-- PAGE HEADER -->
+        <header class="prim-header">
+            <a href="/" class="back-link">← Back to Dashboard</a>
+
+            <p class="section-label">DATA STRUCTURES & ALGORITHMS</p>
+            <h1>Prim's Algorithm</h1>
+            <p class="page-description">
+                Explore how a Minimum Spanning Tree is constructed
+                by selecting the smallest available edges in a weighted graph.
+            </p>
+        </header>
+
+        <!-- INTRODUCTION -->
+        <section class="prim-intro">
+            <div>
+                <p class="section-label">GRAPH OPTIMIZATION</p>
+                <h2>Understanding Prim's Algorithm</h2>
+
+                <p>
+                    Prim's Algorithm is a greedy algorithm used to find
+                    a Minimum Spanning Tree (MST) in a connected,
+                    weighted, undirected graph.
+                </p>
+
+                <p>
+                    Starting from a selected vertex, it repeatedly
+                    chooses the smallest-weight edge that connects
+                    a visited vertex to an unvisited vertex.
+                </p>
+            </div>
+
+            <div class="prim-intro-highlight">
+                <span>Objective</span>
+                <strong>Minimum Spanning Tree</strong>
+            </div>
+        </section>
+
+        <!-- GRAPH CONTROLS -->
+        <section class="prim-controls-section">
+
+            <div class="section-heading">
+                <p class="section-label">INTERACTIVE EXPLORER</p>
+                <h2>Graph Configuration</h2>
+            </div>
+
+            <div class="prim-controls">
+
+                <div class="control-group">
+                    <label for="primGraphSelect">Select Graph</label>
+                    <select id="primGraphSelect">
+                        <option value="graph1">Figure 1</option>
+                        <option value="graph2">Figure 2</option>
+                    </select>
+                </div>
+
+                <div class="control-group">
+                    <label for="primStartVertex">Starting Vertex</label>
+                    <select id="primStartVertex">
+                        <option value="A">A</option>
+                    </select>
+                </div>
+
+                <div class="control-group">
+                    <label for="primSpeed">Animation Speed</label>
+                    <select id="primSpeed">
+                        <option value="slow">Slow</option>
+                        <option value="normal" selected>Normal</option>
+                        <option value="fast">Fast</option>
+                    </select>
+                </div>
+
+            </div>
+
+            <div class="prim-buttons">
+                <button id="startPrimBtn" class="primary-btn">
+                    Start Algorithm
+                </button>
+
+                <button id="nextPrimBtn" class="secondary-btn">
+                    Next Step
+                </button>
+
+                <button id="resetPrimBtn" class="secondary-btn">
+                    Reset
+                </button>
+            </div>
+
+        </section>
+
+        <!-- STATISTICS -->
+        <section class="prim-stats">
+
+            <div class="stat-card">
+                <span>Visited Vertices</span>
+                <strong id="primVisitedCount">1</strong>
+            </div>
+
+            <div class="stat-card">
+                <span>Selected MST Edges</span>
+                <strong id="primEdgeCount">0</strong>
+            </div>
+
+            <div class="stat-card">
+                <span>Total MST Weight</span>
+                <strong id="primTotalWeight">0</strong>
+            </div>
+
+            <div class="stat-card">
+                <span>Remaining Vertices</span>
+                <strong id="primRemainingCount">11</strong>
+            </div>
+
+        </section>
+
+        <!-- GRAPH VISUALIZATION -->
+        <section class="prim-visual-section">
+
+            <div class="section-heading">
+                <p class="section-label">LIVE VISUALIZATION</p>
+                <h2>Weighted Graph</h2>
+                <p>
+                    Watch the algorithm select edges and gradually
+                    construct the Minimum Spanning Tree.
+                </p>
+            </div>
+
+            <div class="prim-legend">
+                <span><i class="legend-dot unvisited-dot"></i> Unvisited Vertex</span>
+                <span><i class="legend-dot visited-dot"></i> Visited Vertex</span>
+                <span><i class="legend-dot mst-dot"></i> Selected MST Edge</span>
+                <span><i class="legend-dot candidate-dot"></i> Candidate Edge</span>
+            </div>
+
+            <div id="primGraph" class="prim-graph">
+                <p>Graph visualization will appear here.</p>
+            </div>
+
+        </section>
+
+        <!-- ALGORITHM PROGRESS -->
+        <section class="prim-progress-section">
+
+            <div class="section-heading">
+                <p class="section-label">STEP-BY-STEP EXECUTION</p>
+                <h2>Algorithm Progress</h2>
+            </div>
+
+            <div class="progress-information">
+                <span id="primStepNumber">Step 0</span>
+                <span id="primProgressText">Ready to begin</span>
+            </div>
+
+            <div class="progress-track">
+                <div id="primProgressBar" class="progress-fill"></div>
+            </div>
+
+            <div class="prim-explanation">
+                <span class="section-label">CURRENT EXPLANATION</span>
+                <h3 id="primStepTitle">Ready to Start</h3>
+                <p id="primStepExplanation">
+                    Select a graph and click Start Algorithm to begin
+                    constructing the Minimum Spanning Tree.
+                </p>
+            </div>
+
+        </section>
+
+        <!-- PRIORITY QUEUE -->
+        <section class="prim-queue-section">
+
+            <div class="section-heading">
+                <p class="section-label">GREEDY SELECTION</p>
+                <h2>Priority Queue</h2>
+                <p>
+                    Available edges are organized by weight.
+                    The algorithm selects the smallest valid edge first.
+                </p>
+            </div>
+
+            <div class="prim-queue-container">
+                <div class="queue-header">
+                    <span>Source</span>
+                    <span>Destination</span>
+                    <span>Weight</span>
+                    <span>Status</span>
+                </div>
+
+                <div id="primQueueBody">
+                    <p class="empty-message">
+                        Priority queue entries will appear here.
+                    </p>
+                </div>
+            </div>
+
+        </section>
+
+        <!-- MST RESULTS -->
+        <section class="prim-results-section">
+
+            <div class="section-heading">
+                <p class="section-label">FINAL RESULT</p>
+                <h2>Minimum Spanning Tree</h2>
+            </div>
+
+            <div class="prim-result-summary">
+                <div>
+                    <span>Total Selected Edges</span>
+                    <strong id="primFinalEdges">0</strong>
+                </div>
+
+                <div>
+                    <span>Minimum Total Weight</span>
+                    <strong id="primFinalWeight">0</strong>
+                </div>
+
+                <div>
+                    <span>MST Status</span>
+                    <strong id="primFinalStatus">Pending</strong>
+                </div>
+            </div>
+
+            <div class="prim-table-container">
+                <table class="prim-table">
+                    <thead>
+                        <tr>
+                            <th>No.</th>
+                            <th>Source Vertex</th>
+                            <th>Destination Vertex</th>
+                            <th>Edge Weight</th>
+                        </tr>
+                    </thead>
+
+                    <tbody id="primMSTBody">
+                        <tr>
+                            <td colspan="4">
+                                No MST edges selected yet.
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+        </section>
+
+        <!-- COMPLEXITY -->
+        <section class="prim-complexity-section">
+
+            <div class="section-heading">
+                <p class="section-label">ALGORITHM ANALYSIS</p>
+                <h2>Time Complexity</h2>
+            </div>
+
+            <div class="complexity-grid">
+
+                <div class="complexity-card">
+                    <span>Time Complexity</span>
+                    <strong>O(E log V)</strong>
+                    <p>
+                        Using a priority queue, where E represents
+                        the number of edges and V represents the
+                        number of vertices.
+                    </p>
+                </div>
+
+                <div class="complexity-card">
+                    <span>Space Complexity</span>
+                    <strong>O(V + E)</strong>
+                    <p>
+                        Storage required for the visited set,
+                        minimum spanning tree edges and priority queue.
+                    </p>
+                </div>
+
+            </div>
+
+        </section>
+
+        <!-- FOOTER -->
+        <footer class="prim-footer">
+            <p>DSA — DATA STACK AND ALGORITHM</p>
+            <span>Interactive Learning Module</span>
+        </footer>
+
+    </main>
+
+    <!-- Prim's Algorithm JavaScript -->
+    <script src="/static/js/prim_algorithm.js"></script>
+
+</body>
+</html>

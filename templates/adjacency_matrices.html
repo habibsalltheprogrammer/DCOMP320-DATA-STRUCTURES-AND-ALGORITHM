@@ -1,0 +1,202 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Adjacency Matrices | DSA</title>
+
+    <link rel="stylesheet" href="/static/css/style.css">
+    <link rel="stylesheet" href="/static/css/adjacency_matrices.css">
+</head>
+
+<body>
+    <main class="adjacency-page">
+
+        <header class="module-header">
+            <a href="/" class="back-link">← Back to Dashboard</a>
+            <span class="module-label">DATA STRUCTURES & ALGORITHMS</span>
+            <h1>Adjacency Matrices</h1>
+            <p>
+                Explore how graph connections are represented using
+                a two-dimensional matrix.
+            </p>
+        </header>
+
+        <section class="matrix-overview">
+            <div>
+                <span class="section-label">GRAPH REPRESENTATION</span>
+                <h2>Understanding Adjacency Matrices</h2>
+                <p>
+                    An adjacency matrix is a square matrix used to represent
+                    connections between vertices in a graph. Each cell
+                    represents the connection between a row vertex and
+                    a column vertex.
+                </p>
+            </div>
+
+            <div class="overview-stat">
+                <span>Representation</span>
+                <strong>2D Matrix</strong>
+            </div>
+        </section>
+
+        <section class="matrix-controls">
+            <div class="control-heading">
+                <div>
+                    <span class="section-label">INTERACTIVE EXPLORER</span>
+                    <h2>Graph Selection</h2>
+                </div>
+            </div>
+
+            <div class="control-grid">
+                <div class="control-group">
+                    <label for="matrixGraphSelect">Select Graph</label>
+                    <select id="matrixGraphSelect">
+                        <option value="graph1">Figure 1</option>
+                        <option value="graph2">Figure 2</option>
+                    </select>
+                </div>
+
+                <div class="control-group">
+                    <label for="matrixViewSelect">Matrix Display</label>
+                    <select id="matrixViewSelect">
+                        <option value="weights">Weighted Matrix</option>
+                        <option value="binary">Binary Matrix (0 and 1)</option>
+                    </select>
+                </div>
+
+                <button id="generateMatrixBtn" class="primary-button">
+                    Generate Matrix
+                </button>
+            </div>
+        </section>
+
+        <section class="matrix-information">
+            <div class="info-card">
+                <span>Vertices</span>
+                <strong id="vertexCount">0</strong>
+            </div>
+
+            <div class="info-card">
+                <span>Connections</span>
+                <strong id="edgeCount">0</strong>
+            </div>
+
+            <div class="info-card">
+                <span>Matrix Size</span>
+                <strong id="matrixSize">0 × 0</strong>
+            </div>
+
+            <div class="info-card">
+                <span>Graph Type</span>
+                <strong>Undirected</strong>
+            </div>
+        </section>
+
+        <section class="matrix-section">
+            <div class="section-heading">
+                <div>
+                    <span class="section-label">MATRIX VISUALIZATION</span>
+                    <h2 id="matrixTitle">Figure 1 Adjacency Matrix</h2>
+                    <p>
+                        Select any matrix cell to explore the relationship
+                        between its two vertices.
+                    </p>
+                </div>
+            </div>
+
+            <div class="matrix-legend">
+                <span><i class="legend-connected"></i> Connected vertices</span>
+                <span><i class="legend-empty"></i> No direct connection</span>
+                <span><i class="legend-diagonal"></i> Same vertex</span>
+            </div>
+
+            <div class="matrix-wrapper">
+                <table id="adjacencyMatrixTable">
+                    <thead id="matrixHead"></thead>
+                    <tbody id="matrixBody"></tbody>
+                </table>
+            </div>
+
+            <div id="matrixMessage" class="matrix-message">
+                Select a cell in the matrix to see its explanation.
+            </div>
+        </section>
+
+        <section class="matrix-explanation">
+            <span class="section-label">HOW IT WORKS</span>
+            <h2>Reading the Matrix</h2>
+
+            <div class="explanation-grid">
+                <article class="explanation-card">
+                    <span class="explanation-number">01</span>
+                    <h3>Rows</h3>
+                    <p>
+                        Each row represents a vertex in the graph.
+                    </p>
+                </article>
+
+                <article class="explanation-card">
+                    <span class="explanation-number">02</span>
+                    <h3>Columns</h3>
+                    <p>
+                        Each column also represents a vertex in the graph.
+                    </p>
+                </article>
+
+                <article class="explanation-card">
+                    <span class="explanation-number">03</span>
+                    <h3>Cell Values</h3>
+                    <p>
+                        A positive value represents an edge weight.
+                        Zero means there is no direct connection.
+                    </p>
+                </article>
+
+                <article class="explanation-card">
+                    <span class="explanation-number">04</span>
+                    <h3>Symmetry</h3>
+                    <p>
+                        For an undirected graph, the matrix is symmetrical
+                        across its main diagonal.
+                    </p>
+                </article>
+            </div>
+        </section>
+
+        <section class="matrix-complexity">
+            <span class="section-label">COMPLEXITY ANALYSIS</span>
+            <h2>Performance Considerations</h2>
+
+            <div class="complexity-grid">
+                <article class="complexity-card">
+                    <span>Space Complexity</span>
+                    <strong>O(V²)</strong>
+                    <p>
+                        The matrix stores V × V entries, where V is the
+                        number of vertices.
+                    </p>
+                </article>
+
+                <article class="complexity-card">
+                    <span>Checking an Edge</span>
+                    <strong>O(1)</strong>
+                    <p>
+                        A connection can be checked directly using
+                        its row and column position.
+                    </p>
+                </article>
+            </div>
+        </section>
+
+        <footer class="module-footer">
+            <p>DSA – DATA STACK AND ALGORITHM</p>
+            <span>DCOMP320 | Data Structures and Algorithms</span>
+        </footer>
+
+    </main>
+
+    <script src="/static/js/adjacency_matrices.js"></script>
+</body>
+</html>

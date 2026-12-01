@@ -1,0 +1,600 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#071b3a">
+<title>DSA – Data Stack and Algorithm</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+<link rel="stylesheet" href="/static/css/style.css">
+</head>
+
+<body>
+
+<div class="app-shell" id="appShell">
+
+<aside class="sidebar" id="sidebar">
+
+    <div class="brand">
+        <div class="brand-mark">
+            <svg viewBox="0 0 64 64" aria-hidden="true">
+                <path d="M12 25 32 10l20 15M12 25v23h40V25M22 48V34h20v14M18 25h28M32 10v15"/>
+            </svg>
+        </div>
+
+        <div class="brand-name">DSA</div>
+        <div class="brand-subtitle">DATA STACK AND<br>ALGORITHM</div>
+    </div>
+
+    <button class="collapse-btn" id="collapseBtn" aria-label="Collapse sidebar">
+        <span class="collapse-wide">‹‹</span>
+        <span class="collapse-small">››</span>
+    </button>
+
+    <nav class="main-nav" aria-label="Main navigation">
+
+        <div class="nav-label">WORKSPACE</div>
+
+        <button class="nav-item active" data-page="Dashboard" title="Dashboard">
+            <span class="nav-icon">⌂</span>
+            <span class="nav-text">Dashboard</span>
+        </button>
+
+        <div class="nav-label nav-label-spaced">ALGORITHMS</div>
+
+        <button class="nav-item" data-page="Tower of Hanoi" title="Tower of Hanoi">
+            <span class="nav-icon">▤</span>
+            <span class="nav-text">Tower of Hanoi</span>
+        </button>
+
+        <button class="nav-item" data-page="Binary Tree Traversals" title="Binary Trees">
+            <span class="nav-icon">⑂</span>
+            <span class="nav-text">Binary Trees</span>
+        </button>
+
+        <button class="nav-item" data-page="Huffman Coding" title="Huffman Coding">
+            <span class="nav-icon">⌘</span>
+            <span class="nav-text">Huffman Coding</span>
+        </button>
+
+        <button class="nav-item" data-page="Dijkstra's Algorithm" title="Dijkstra's Algorithm">
+            <span class="nav-icon">⌁</span>
+            <span class="nav-text">Dijkstra's Algorithm</span>
+        </button>
+
+        <button class="nav-item" data-page="Adjacency Matrices" title="Adjacency Matrices">
+            <span class="nav-icon">▦</span>
+            <span class="nav-text">Adjacency Matrices</span>
+        </button>
+
+        <button class="nav-item" data-page="Prim's Algorithm" title="Prim's Algorithm">
+            <span class="nav-icon">♧</span>
+            <span class="nav-text">Prim's Algorithm</span>
+        </button>
+
+        <button class="nav-item" data-page="Stack Data Structure" title="Stack">
+            <span class="nav-icon">▤</span>
+            <span class="nav-text">Stack Data Structure</span>
+        </button>
+
+        <div class="nav-divider"></div>
+
+        <button class="nav-item" data-page="Documentation" title="Documentation">
+            <span class="nav-icon">▣</span>
+            <span class="nav-text">Documentation</span>
+        </button>
+
+        <button class="nav-item" data-page="About" title="About">
+            <span class="nav-icon">ⓘ</span>
+            <span class="nav-text">About</span>
+        </button>
+
+        <button class="nav-item" data-page="Settings" title="Settings">
+            <span class="nav-icon">⚙</span>
+            <span class="nav-text">Settings</span>
+        </button>
+
+    </nav>
+
+    <div class="sidebar-bottom">
+        <div class="motto">LEARN <b>•</b> VISUALIZE <b>•</b> EXCEL</div>
+        <div class="sidebar-university">DSA Learning Workspace</div>
+    </div>
+
+</aside>
+
+
+<main class="main-area">
+
+    <!-- TOP HEADER -->
+    <header class="topbar">
+
+        <div class="topbar-heading">
+            <div class="eyebrow">LEARNING & VISUALIZATION PLATFORM</div>
+
+            <h1>DSA <span>– DATA STACK AND ALGORITHM</span></h1>
+
+            <p>An Interactive Learning and Algorithm Visualization Platform</p>
+        </div>
+
+        <div class="topbar-actions">
+
+            <label class="search-box">
+                <span>⌕</span>
+                <input
+                    id="searchInput"
+                    type="search"
+                    placeholder="Search algorithms..."
+                    aria-label="Search algorithms"
+                >
+                <kbd>/</kbd>
+            </label>
+
+            <button class="icon-button notification" aria-label="Notifications" title="Notifications">
+                ♧<i></i>
+            </button>
+
+            <button class="profile-button" aria-label="Profile">H</button>
+
+        </div>
+
+    </header>
+
+
+    <div class="page-content">
+
+        <!-- HERO SECTION -->
+        <section class="hero">
+
+            <div class="hero-copy">
+
+                <div class="hero-kicker">
+                    YOUR INTERACTIVE COMPUTER SCIENCE WORKSPACE
+                </div>
+
+                <h2>Welcome to <span>DSA</span></h2>
+
+                <p>
+                    Explore, learn and visualize data structures<br class="desktop-break">
+                    and algorithms through interactive demonstrations.
+                </p>
+
+                <button class="gold-button" id="getStartedBtn">
+                    ▶ &nbsp; Get Started <b>→</b>
+                </button>
+
+            </div>
+
+
+            <div class="hero-art" aria-hidden="true">
+
+                <div class="network-lines"></div>
+
+                <div class="orbit orbit-one"></div>
+                <div class="orbit orbit-two"></div>
+
+                <i class="node n1"></i>
+                <i class="node n2"></i>
+                <i class="node n3"></i>
+                <i class="node n4"></i>
+                <i class="node n5"></i>
+
+                <div class="laptop">
+
+                    <div class="laptop-screen">
+
+                        <div class="screen-top">
+                            <i></i><i></i><i></i>
+                        </div>
+
+                        <div class="screen-code">
+                            <span>01</span> function visualizeAlgorithm() {<br>
+                            <span>02</span> &nbsp; explore(dataStructure);<br>
+                            <span>03</span> &nbsp; learnStepByStep();<br>
+                            <span>04</span> }
+                        </div>
+
+                        <div class="screen-tree">
+                            <i></i><i></i><i></i><i></i><i></i>
+                        </div>
+
+                    </div>
+
+                    <div class="laptop-base"></div>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- PROJECT STATISTICS -->
+        <section class="stats-grid" aria-label="Project statistics">
+
+            <article class="stat-card">
+                <div class="stat-icon">▱</div>
+                <div>
+                    <strong>07</strong>
+                    <span>Algorithm Modules</span>
+                </div>
+            </article>
+
+            <article class="stat-card">
+                <div class="stat-icon">⑂</div>
+                <div>
+                    <strong>31</strong>
+                    <span>Tree Nodes</span>
+                </div>
+            </article>
+
+            <article class="stat-card">
+                <div class="stat-icon">▤</div>
+                <div>
+                    <strong>20</strong>
+                    <span>Stack Capacity</span>
+                </div>
+            </article>
+
+            <article class="stat-card">
+                <div class="stat-icon">⌘</div>
+                <div>
+                    <strong>02</strong>
+                    <span>Graph Datasets</span>
+                </div>
+            </article>
+
+        </section>
+
+
+        <!-- MODULE SECTION HEADING -->
+        <div class="section-heading">
+
+            <div>
+                <span class="heading-bar"></span>
+
+                <div>
+                    <h2>Algorithm Modules</h2>
+                    <p>Choose a topic to explore its concepts and visual demonstrations.</p>
+                </div>
+            </div>
+
+            <button class="outline-button" id="exploreAllBtn">
+                Explore All <span>→</span>
+            </button>
+
+        </div>
+
+
+        <div class="content-grid">
+
+
+            <!-- ALGORITHM MODULE CARDS -->
+            <section class="modules-grid" id="modulesGrid" aria-label="Algorithm modules">
+
+
+                <!-- TOWER OF HANOI -->
+                <article class="module-card" data-search="tower of hanoi recursion disks moves">
+
+                    <div class="module-illustration hanoi-art">
+
+                        <div class="peg">
+                            <i class="disk d1"></i>
+                            <i class="disk d2"></i>
+                            <i class="disk d3"></i>
+                        </div>
+
+                        <div class="peg">
+                            <i class="disk d2"></i>
+                            <i class="disk d3"></i>
+                        </div>
+
+                        <div class="peg"></div>
+
+                    </div>
+
+                    <div class="module-info">
+
+                        <h3>Tower of Hanoi</h3>
+
+                        <p>Solve the classic puzzle with recursive algorithms.</p>
+
+                        <button class="module-link" data-open="Tower of Hanoi">
+                            Open Module <span>→</span>
+                        </button>
+
+                    </div>
+
+                </article>
+
+
+                <!-- BINARY TREE TRAVERSALS -->
+                <article class="module-card" data-search="binary tree traversals preorder inorder postorder level order">
+
+                    <div class="module-illustration">
+
+                        <svg class="tree-svg" viewBox="0 0 100 76">
+
+                            <path d="M50 13 25 43M50 13 75 43M25 43 12 67M25 43 38 67M75 43 62 67M75 43 88 67"/>
+
+                            <g>
+                                <circle cx="50" cy="13" r="9"/>
+                                <circle cx="25" cy="43" r="8"/>
+                                <circle cx="75" cy="43" r="8"/>
+                                <circle cx="12" cy="67" r="6"/>
+                                <circle cx="38" cy="67" r="6"/>
+                                <circle cx="62" cy="67" r="6"/>
+                                <circle cx="88" cy="67" r="6"/>
+                            </g>
+
+                        </svg>
+
+                    </div>
+
+                    <div class="module-info">
+
+                        <h3>Binary Tree Traversals</h3>
+
+                        <p>Explore pre-order, in-order, post-order and level-order.</p>
+
+                        <!-- DIRECT LINK TO BINARY TREE PAGE -->
+                        <a class="module-link" href="/binary-tree">
+                            Open Module <span>→</span>
+                        </a>
+
+                    </div>
+
+                </article>
+
+
+                <!-- HUFFMAN CODING -->
+                <article class="module-card" data-search="huffman coding compression frequency binary codes">
+
+                    <div class="module-illustration huffman-art">
+
+                        <div class="huff-root">Σ</div>
+                        <div class="huff-branches"></div>
+
+                        <div class="huff-leaves">
+                            <i>a</i>
+                            <i>b</i>
+                        </div>
+
+                        <small>HUFFMAN TREE</small>
+
+                    </div>
+
+                    <div class="module-info">
+
+                        <h3>Huffman Coding</h3>
+
+                        <p>Learn efficient data compression techniques.</p>
+
+                        <button class="module-link" data-open="Huffman Coding">
+                            Open Module <span>→</span>
+                        </button>
+
+                    </div>
+
+                </article>
+
+
+                <!-- DIJKSTRA'S ALGORITHM -->
+                <article class="module-card" data-search="dijkstra shortest path weighted graph">
+
+                    <div class="module-illustration">
+
+                        <svg class="graph-svg" viewBox="0 0 100 76">
+
+                            <path d="M18 19 78 18 50 63 18 19M18 19 50 63"/>
+
+                            <g>
+                                <circle cx="18" cy="19" r="10"/>
+                                <circle cx="78" cy="18" r="10"/>
+                                <circle cx="50" cy="63" r="10"/>
+                            </g>
+
+                            <text x="18" y="23">A</text>
+                            <text x="78" y="22">B</text>
+                            <text x="50" y="67">D</text>
+
+                        </svg>
+
+                    </div>
+
+                    <div class="module-info">
+
+                        <h3>Dijkstra's Algorithm</h3>
+
+                        <p>Find the shortest path in weighted graphs.</p>
+
+                        <button class="module-link" data-open="Dijkstra's Algorithm">
+                            Open Module <span>→</span>
+                        </button>
+
+                    </div>
+
+                </article>
+
+
+                <!-- ADJACENCY MATRICES -->
+                <article class="module-card" data-search="adjacency matrices graph representation matrix">
+
+                    <div class="module-illustration matrix-art">
+
+                        <div class="matrix-grid">
+                            <i>0</i><i>1</i><i>0</i>
+                            <i>1</i><i>0</i><i>1</i>
+                            <i>0</i><i>1</i><i>0</i>
+                        </div>
+
+                    </div>
+
+                    <div class="module-info">
+
+                        <h3>Adjacency Matrices</h3>
+
+                        <p>Represent graph connections using matrix notation.</p>
+
+                        <button class="module-link" data-open="Adjacency Matrices">
+                            Open Module <span>→</span>
+                        </button>
+
+                    </div>
+
+                </article>
+
+
+                <!-- PRIM'S ALGORITHM -->
+                <article class="module-card" data-search="prim minimum spanning tree mst weighted graph">
+
+                    <div class="module-illustration">
+
+                        <svg class="graph-svg" viewBox="0 0 100 76">
+
+                            <path d="M50 12 20 63 80 63 50 12"/>
+
+                            <g>
+                                <circle cx="50" cy="12" r="10"/>
+                                <circle cx="20" cy="63" r="10"/>
+                                <circle cx="80" cy="63" r="10"/>
+                            </g>
+
+                            <text x="50" y="16">A</text>
+                            <text x="20" y="67">B</text>
+                            <text x="80" y="67">C</text>
+
+                        </svg>
+
+                    </div>
+
+                    <div class="module-info">
+
+                        <h3>Prim's Algorithm</h3>
+
+                        <p>Build a Minimum Spanning Tree from a weighted graph.</p>
+
+                        <button class="module-link" data-open="Prim's Algorithm">
+                            Open Module <span>→</span>
+                        </button>
+
+                    </div>
+
+                </article>
+
+
+                <!-- STACK DATA STRUCTURE -->
+                <article class="module-card stack-card" data-search="stack data structure lifo push pop peek">
+
+                    <div class="module-illustration stack-art">
+
+                        <div class="stack-cylinder">
+                            <i></i>
+                            <i></i>
+                            <i></i>
+                        </div>
+
+                    </div>
+
+                    <div class="module-info">
+
+                        <h3>Stack Data Structure</h3>
+
+                        <p>Understand the LIFO principle with stack operations.</p>
+
+                        <button class="module-link" data-open="Stack Data Structure">
+                            Open Module <span>→</span>
+                        </button>
+
+                    </div>
+
+                </article>
+
+
+            </section>
+
+
+            <!-- PROJECT INFORMATION -->
+            <aside class="project-aside">
+
+                <section class="about-card">
+
+                    <div class="aside-title">
+                        <span>ⓘ</span>
+                        <h3>About This Project</h3>
+                    </div>
+
+                    <p>
+                        DSA is an interactive visualization platform for
+                        Data Structures and Algorithms, designed to make
+                        core computer science concepts easier to explore
+                        and understand.
+                    </p>
+
+                    <ul>
+                        <li>7 Interactive Modules</li>
+                        <li>Step-by-Step Execution</li>
+                        <li>Visual Animations</li>
+                        <li>Detailed Explanations</li>
+                        <li>Academic Learning Focus</li>
+                    </ul>
+
+                    <div class="aside-note">
+                        Built for learning through exploration.
+                    </div>
+
+                </section>
+
+
+                <section class="quote-card">
+
+                    <span>“</span>
+
+                    <p>
+                        Visualize. Understand.<br>
+                        Apply.
+                    </p>
+
+                </section>
+
+            </aside>
+
+        </div>
+
+    </div>
+
+
+    <!-- FOOTER -->
+    <footer class="footer">
+
+        <span>DSA – Data Stack and Algorithm</span>
+
+        <i></i>
+
+        <span>Interactive Learning Platform</span>
+
+        <span class="footer-right">
+            Designed for academic learning
+        </span>
+
+    </footer>
+
+</main>
+
+</div>
+
+
+<!-- NOTIFICATION TOAST -->
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+
+<!-- DASHBOARD JAVASCRIPT -->
+<script src="/static/js/app.js"></script>
+
+</body>
+</html>

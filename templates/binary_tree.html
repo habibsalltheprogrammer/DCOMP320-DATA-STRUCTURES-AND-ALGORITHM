@@ -1,0 +1,334 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#071b3a">
+
+    <title>Binary Tree Traversals | DSA</title>
+
+    <link rel="stylesheet" href="/static/css/style.css">
+    <link rel="stylesheet" href="/static/css/binary_tree.css">
+</head>
+
+<body class="binary-tree-page">
+
+    <main class="module-container">
+
+        <!-- MODULE HEADER -->
+        <header class="module-header">
+            <div>
+                <p class="eyebrow">DATA STRUCTURES & ALGORITHMS</p>
+
+                <h1>Binary Tree Traversals</h1>
+
+                <p class="module-description">
+                    Explore how a binary tree is visited using four
+                    different traversal techniques.
+                </p>
+            </div>
+
+            <div class="module-badge">31 NODES</div>
+        </header>
+
+
+        <!-- TREE INFORMATION -->
+        <section class="tree-information">
+
+            <div class="info-card">
+                <span>Tree Type</span>
+                <strong>Complete Binary Tree</strong>
+            </div>
+
+            <div class="info-card">
+                <span>Total Nodes</span>
+                <strong>31</strong>
+            </div>
+
+            <div class="info-card">
+                <span>Root Node</span>
+                <strong>1</strong>
+            </div>
+
+            <div class="info-card">
+                <span>Tree Levels</span>
+                <strong>5</strong>
+            </div>
+
+        </section>
+
+
+        <!-- TREE VISUALIZATION -->
+        <section class="tree-visualization-section">
+
+            <div class="section-heading">
+                <div>
+                    <h2>Tree Visualization</h2>
+                    <p>Watch each node get visited during traversal.</p>
+                </div>
+            </div>
+
+            <div class="tree-visualization" id="treeVisualization">
+
+                <svg id="treeConnections"></svg>
+
+                <div id="treeNodes"></div>
+
+            </div>
+
+            <div class="tree-legend">
+
+                <span>
+                    <i class="legend-dot unvisited"></i>
+                    Unvisited
+                </span>
+
+                <span>
+                    <i class="legend-dot active"></i>
+                    Current Node
+                </span>
+
+                <span>
+                    <i class="legend-dot visited"></i>
+                    Visited
+                </span>
+
+            </div>
+
+        </section>
+
+
+        <!-- TRAVERSAL CONTROLS -->
+        <section class="traversal-controls">
+
+            <div class="section-heading">
+                <div>
+                    <h2>Traversal Controls</h2>
+                    <p>Select a traversal method to explore the tree.</p>
+                </div>
+            </div>
+
+
+            <!-- TRAVERSAL METHODS -->
+            <div class="traversal-methods">
+
+                <button
+                    type="button"
+                    class="traversal-btn active"
+                    data-method="preorder">
+                    Pre-order
+                </button>
+
+                <button
+                    type="button"
+                    class="traversal-btn"
+                    data-method="inorder">
+                    In-order
+                </button>
+
+                <button
+                    type="button"
+                    class="traversal-btn"
+                    data-method="postorder">
+                    Post-order
+                </button>
+
+                <button
+                    type="button"
+                    class="traversal-btn"
+                    data-method="levelorder">
+                    Level-order
+                </button>
+
+            </div>
+
+
+            <!-- METHOD DESCRIPTION -->
+            <div class="traversal-description" id="traversalDescription">
+
+                <h3>Pre-order Traversal</h3>
+
+                <p>Root → Left → Right</p>
+
+            </div>
+
+
+            <!-- TRAVERSAL ACTIONS -->
+            <div class="traversal-actions">
+
+                <button type="button" id="startTraversalBtn">
+                    Start Traversal
+                </button>
+
+                <button type="button" id="nextNodeBtn">
+                    Next Node
+                </button>
+
+                <button type="button" id="resetTraversalBtn">
+                    Reset
+                </button>
+
+            </div>
+
+
+            <!-- ANIMATION SPEED -->
+            <div class="speed-control">
+
+                <label for="treeSpeed">Animation Speed</label>
+
+                <select id="treeSpeed">
+
+                    <option value="1200">Slow</option>
+
+                    <option value="700" selected>Normal</option>
+
+                    <option value="300">Fast</option>
+
+                </select>
+
+            </div>
+
+        </section>
+
+
+        <!-- TRAVERSAL RESULTS -->
+        <section class="traversal-results">
+
+            <div class="section-heading">
+                <div>
+                    <h2>Traversal Results</h2>
+                    <p>The order in which nodes are visited.</p>
+                </div>
+            </div>
+
+
+            <!-- PROGRESS INFORMATION -->
+            <div class="progress-information">
+
+                <span id="treeProgressText">
+                    0 / 31 Nodes Visited
+                </span>
+
+                <span id="treeProgressPercentage">
+                    0%
+                </span>
+
+            </div>
+
+
+            <!-- PROGRESS BAR -->
+            <div class="progress-track">
+
+                <div id="treeProgressBar"></div>
+
+            </div>
+
+
+            <!-- VISITED NODES -->
+            <div class="result-box">
+
+                <h3>Visited Nodes</h3>
+
+                <div id="traversalOutput">
+                    Your traversal sequence will appear here.
+                </div>
+
+            </div>
+
+
+            <!-- CURRENT NODE -->
+            <div class="current-node-card">
+
+                <span>Current Node</span>
+
+                <strong id="currentTreeNode">—</strong>
+
+            </div>
+
+        </section>
+
+
+        <!-- ALGORITHM EXPLANATION -->
+        <section class="algorithm-explanation">
+
+            <div class="section-heading">
+                <div>
+                    <h2>Algorithm Explanation</h2>
+                    <p>Understand what happens at each step.</p>
+                </div>
+            </div>
+
+            <div class="explanation-box" id="treeExplanation">
+                Select a traversal method and start exploring the tree.
+            </div>
+
+        </section>
+
+
+        <!-- COMPLEXITY ANALYSIS -->
+        <section class="complexity-section">
+
+            <div class="section-heading">
+                <div>
+                    <h2>Complexity Analysis</h2>
+                    <p>Time and space complexity of tree traversal.</p>
+                </div>
+            </div>
+
+
+            <div class="complexity-grid">
+
+                <div class="complexity-card">
+
+                    <span>Time Complexity</span>
+
+                    <strong>O(n)</strong>
+
+                    <p>
+                        Every node is visited once.
+                    </p>
+
+                </div>
+
+
+                <div class="complexity-card">
+
+                    <span>Space Complexity</span>
+
+                    <strong>O(h)</strong>
+
+                    <p>
+                        Recursive traversal uses stack space
+                        proportional to tree height.
+                        Level-order traversal uses a queue.
+                    </p>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- BACK TO DASHBOARD -->
+        <footer class="module-footer">
+
+            <a href="/" class="back-link">
+                ← Back to Dashboard
+            </a>
+
+            <p>
+                DSA – DATA STACK AND ALGORITHM
+            </p>
+
+        </footer>
+
+    </main>
+
+
+    <!-- BINARY TREE JAVASCRIPT -->
+    <script src="/static/js/binary_tree.js"></script>
+
+</body>
+</html>

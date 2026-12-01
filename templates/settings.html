@@ -1,0 +1,130 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Settings | DSA</title>
+
+    <link rel="stylesheet" href="/static/css/style.css">
+    <link rel="stylesheet" href="/static/css/settings.css">
+</head>
+
+<body class="settings-page">
+
+    <header class="settings-header">
+        <a href="/" class="settings-back">&larr; Back to Dashboard</a>
+
+        <div class="settings-heading">
+            <span>PERSONALIZE YOUR EXPERIENCE</span>
+            <h1>Application <strong>Settings</strong></h1>
+            <p>Manage the appearance and preferences of DSA.</p>
+        </div>
+    </header>
+
+    <main class="settings-container">
+
+        <section class="settings-card">
+            <div class="settings-card-heading">
+                <div>
+                    <span class="settings-icon">01</span>
+                    <h2>Appearance</h2>
+                    <p>Customize how the application looks.</p>
+                </div>
+            </div>
+
+            <div class="setting-row">
+                <div>
+                    <h3>Theme</h3>
+                    <p>Choose your preferred display theme.</p>
+                </div>
+
+                <select id="themeSetting">
+                    <option value="light">Light Theme</option>
+                    <option value="dark">Dark Theme</option>
+                </select>
+            </div>
+
+            <div class="setting-row">
+                <div>
+                    <h3>Font Size</h3>
+                    <p>Adjust the text size across the application.</p>
+                </div>
+
+                <select id="fontSetting">
+                    <option value="normal">Normal</option>
+                    <option value="large">Large</option>
+                </select>
+            </div>
+        </section>
+
+        <section class="settings-card">
+            <div class="settings-card-heading">
+                <div>
+                    <span class="settings-icon">02</span>
+                    <h2>Accessibility</h2>
+                    <p>Control visual effects and movement.</p>
+                </div>
+            </div>
+
+            <div class="setting-row">
+                <div>
+                    <h3>Reduce Motion</h3>
+                    <p>Reduce animations and visual movement.</p>
+                </div>
+
+                <label class="switch">
+                    <input type="checkbox" id="motionSetting">
+                    <span class="switch-slider"></span>
+                </label>
+            </div>
+        </section>
+
+        <section class="settings-card">
+            <div class="settings-card-heading">
+                <div>
+                    <span class="settings-icon">03</span>
+                    <h2>Preferences</h2>
+                    <p>Manage your application preferences.</p>
+                </div>
+            </div>
+
+            <div class="setting-row">
+                <div>
+                    <h3>Save Preferences</h3>
+                    <p>Your preferences are stored in this browser.</p>
+                </div>
+
+                <button id="saveSettings" class="save-button">
+                    Save Settings
+                </button>
+            </div>
+
+            <div class="setting-row">
+                <div>
+                    <h3>Reset Settings</h3>
+                    <p>Restore the default application preferences.</p>
+                </div>
+
+                <button id="resetSettings" class="reset-button">
+                    Reset to Default
+                </button>
+            </div>
+
+            <p id="settingsMessage" class="settings-message"
+               role="status" aria-live="polite"></p>
+        </section>
+
+        <section class="settings-footer-card">
+            <h2>DSA — DATA STACK AND ALGORITHM</h2>
+            <p>Application Settings | Version 0.8.0</p>
+            <a href="/">Return to Dashboard &rarr;</a>
+        </section>
+
+    </main>
+
+    <script src="/static/js/settings.js"></script>
+
+</body>
+</html>

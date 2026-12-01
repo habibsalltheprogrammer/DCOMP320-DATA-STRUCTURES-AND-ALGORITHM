@@ -1,0 +1,457 @@
+
+/* =========================================
+   ADJACENCY MATRICES MODULE
+   DSA - DATA STACK AND ALGORITHM
+========================================= */
+
+.adjacency-page {
+    width: min(1200px, 94%);
+    margin: 0 auto;
+    padding: 35px 0 50px;
+    color: #172033;
+}
+
+/* HEADER */
+
+.module-header {
+    margin-bottom: 35px;
+}
+
+.back-link {
+    display: inline-block;
+    margin-bottom: 25px;
+    color: #b58b42;
+    text-decoration: none;
+    font-weight: 700;
+}
+
+.module-label,
+.section-label {
+    display: block;
+    color: #b58b42;
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: 2px;
+    margin-bottom: 10px;
+}
+
+.module-header h1 {
+    font-size: clamp(32px, 5vw, 48px);
+    color: #14213d;
+    margin: 0 0 12px;
+}
+
+.module-header > p {
+    color: #687386;
+    max-width: 650px;
+    line-height: 1.7;
+}
+
+/* OVERVIEW */
+
+.matrix-overview {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 25px;
+    background: #14213d;
+    color: white;
+    padding: 30px;
+    border-radius: 14px;
+    margin-bottom: 25px;
+}
+
+.matrix-overview h2 {
+    font-size: 23px;
+    margin: 0 0 12px;
+}
+
+.matrix-overview p {
+    max-width: 700px;
+    color: #d5dbe5;
+    line-height: 1.7;
+    margin: 0;
+}
+
+.overview-stat {
+    min-width: 150px;
+    padding: 20px;
+    border: 1px solid rgba(198, 161, 91, 0.5);
+    border-radius: 10px;
+    text-align: center;
+}
+
+.overview-stat span,
+.info-card span {
+    display: block;
+    font-size: 12px;
+    color: #c5cad3;
+    margin-bottom: 9px;
+}
+
+.overview-stat strong {
+    color: #e4c17d;
+    font-size: 21px;
+}
+
+/* CONTROLS */
+
+.matrix-controls,
+.matrix-section,
+.matrix-explanation,
+.matrix-complexity {
+    background: #ffffff;
+    border: 1px solid #e5e9ef;
+    border-radius: 14px;
+    padding: 27px;
+    margin-bottom: 25px;
+    box-shadow: 0 5px 18px rgba(20, 33, 61, 0.04);
+}
+
+.control-heading h2,
+.section-heading h2,
+.matrix-explanation h2,
+.matrix-complexity h2 {
+    color: #14213d;
+    font-size: 22px;
+    margin: 0 0 10px;
+}
+
+.control-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr auto;
+    align-items: end;
+    gap: 18px;
+    margin-top: 22px;
+}
+
+.control-group label {
+    display: block;
+    font-size: 13px;
+    font-weight: 700;
+    margin-bottom: 9px;
+    color: #354052;
+}
+
+.control-group select {
+    width: 100%;
+    min-height: 46px;
+    padding: 10px 13px;
+    border: 1px solid #d7dce4;
+    border-radius: 8px;
+    background: #fff;
+    color: #172033;
+    font-size: 14px;
+    outline: none;
+}
+
+.control-group select:focus {
+    border-color: #c6a15b;
+    box-shadow: 0 0 0 3px rgba(198, 161, 91, 0.13);
+}
+
+.primary-button {
+    min-height: 46px;
+    padding: 0 23px;
+    border: none;
+    border-radius: 8px;
+    background: #c6a15b;
+    color: #14213d;
+    font-size: 13px;
+    font-weight: 800;
+    cursor: pointer;
+    transition: 0.2s ease;
+}
+
+.primary-button:hover {
+    background: #ad8845;
+    transform: translateY(-2px);
+}
+
+/* INFORMATION CARDS */
+
+.matrix-information {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 15px;
+    margin-bottom: 25px;
+}
+
+.info-card {
+    background: #14213d;
+    padding: 21px;
+    border-radius: 11px;
+}
+
+.info-card span {
+    color: #bfc8d8;
+}
+
+.info-card strong {
+    color: #e4c17d;
+    font-size: 23px;
+}
+
+/* MATRIX SECTION */
+
+.section-heading {
+    margin-bottom: 20px;
+}
+
+.section-heading p {
+    color: #788294;
+    font-size: 13px;
+    line-height: 1.6;
+}
+
+.matrix-legend {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 20px;
+    margin-bottom: 20px;
+    font-size: 12px;
+    color: #536074;
+}
+
+.matrix-legend span {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+}
+
+.matrix-legend i {
+    width: 12px;
+    height: 12px;
+    display: inline-block;
+    border-radius: 3px;
+}
+
+.legend-connected {
+    background: #c6a15b;
+}
+
+.legend-empty {
+    background: #edf0f5;
+    border: 1px solid #d9dee7;
+}
+
+.legend-diagonal {
+    background: #14213d;
+}
+
+.matrix-wrapper {
+    width: 100%;
+    overflow-x: auto;
+    border: 1px solid #e1e5ec;
+    border-radius: 10px;
+}
+
+#adjacencyMatrixTable {
+    width: 100%;
+    min-width: 600px;
+    border-collapse: separate;
+    border-spacing: 5px;
+    padding: 10px;
+    text-align: center;
+}
+
+#adjacencyMatrixTable th {
+    background: #14213d;
+    color: #e4c17d;
+    padding: 13px 10px;
+    font-size: 13px;
+    border-radius: 5px;
+}
+
+#adjacencyMatrixTable td {
+    min-width: 38px;
+    height: 38px;
+    padding: 8px;
+    border-radius: 5px;
+    background: #edf0f5;
+    color: #465268;
+    font-size: 13px;
+    font-weight: 700;
+    transition: 0.2s ease;
+}
+
+#adjacencyMatrixTable td.matrix-connected {
+    background: #f2dfb8;
+    color: #73521b;
+}
+
+#adjacencyMatrixTable td.matrix-diagonal {
+    background: #14213d;
+    color: #ffffff;
+}
+
+#adjacencyMatrixTable td.matrix-empty {
+    background: #edf0f5;
+    color: #9aa3b2;
+}
+
+#adjacencyMatrixTable td.matrix-cell {
+    cursor: pointer;
+}
+
+#adjacencyMatrixTable td.matrix-cell:hover {
+    outline: 2px solid #c6a15b;
+    transform: scale(1.05);
+}
+
+#adjacencyMatrixTable td.selected-cell {
+    outline: 3px solid #c6a15b;
+    background: #c6a15b;
+    color: #14213d;
+}
+
+.matrix-message {
+    margin-top: 18px;
+    padding: 17px;
+    background: #f7f4ed;
+    border-left: 4px solid #c6a15b;
+    border-radius: 6px;
+    color: #485266;
+    font-size: 13px;
+    line-height: 1.7;
+}
+
+/* EXPLANATION CARDS */
+
+.explanation-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 15px;
+    margin-top: 22px;
+}
+
+.explanation-card {
+    padding: 20px;
+    border: 1px solid #e6e9ef;
+    border-radius: 10px;
+    background: #fafbfc;
+}
+
+.explanation-number {
+    color: #c6a15b;
+    font-weight: 900;
+    font-size: 20px;
+}
+
+.explanation-card h3 {
+    color: #14213d;
+    margin: 13px 0 8px;
+}
+
+.explanation-card p {
+    color: #687386;
+    font-size: 13px;
+    line-height: 1.7;
+}
+
+/* COMPLEXITY */
+
+.complexity-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 18px;
+    margin-top: 20px;
+}
+
+.complexity-card {
+    padding: 23px;
+    background: #14213d;
+    border-radius: 10px;
+}
+
+.complexity-card span {
+    display: block;
+    color: #cbd2df;
+    font-size: 13px;
+    margin-bottom: 10px;
+}
+
+.complexity-card strong {
+    display: block;
+    color: #e4c17d;
+    font-size: 30px;
+    margin-bottom: 12px;
+}
+
+.complexity-card p {
+    color: #d5dbe5;
+    font-size: 13px;
+    line-height: 1.7;
+}
+
+/* FOOTER */
+
+.module-footer {
+    text-align: center;
+    padding: 25px 10px;
+    color: #788294;
+    font-size: 12px;
+    line-height: 1.8;
+}
+
+.module-footer p {
+    color: #14213d;
+    font-weight: 800;
+    letter-spacing: 1px;
+}
+
+/* RESPONSIVE DESIGN */
+
+@media (max-width: 850px) {
+    .matrix-information,
+    .explanation-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .control-grid {
+        grid-template-columns: 1fr 1fr;
+    }
+
+    .primary-button {
+        grid-column: 1 / -1;
+    }
+
+    .matrix-overview {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+}
+
+@media (max-width: 550px) {
+    .adjacency-page {
+        width: 92%;
+        padding-top: 20px;
+    }
+
+    .matrix-controls,
+    .matrix-section,
+    .matrix-explanation,
+    .matrix-complexity {
+        padding: 18px;
+    }
+
+    .matrix-information,
+    .explanation-grid,
+    .complexity-grid,
+    .control-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .primary-button {
+        grid-column: auto;
+    }
+
+    .overview-stat {
+        width: 100%;
+    }
+
+    .matrix-legend {
+        flex-direction: column;
+        gap: 10px;
+    }
+}

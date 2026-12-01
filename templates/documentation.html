@@ -1,0 +1,814 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#071b3a">
+
+    <title>{{ page_title }} | DSA</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="/static/css/style.css">
+    <link rel="stylesheet" href="/static/css/documentation.css">
+</head>
+
+<body>
+
+<div class="documentation-page">
+
+    <!-- HEADER -->
+    <header class="doc-header">
+
+        <a href="/" class="doc-back-link">← Back to Dashboard</a>
+
+        <div class="doc-heading">
+            <span class="doc-eyebrow">DSA LEARNING RESOURCE CENTRE</span>
+
+            <h1>Project <span>Documentation</span></h1>
+
+            <p>
+                A comprehensive guide to understanding, navigating and
+                using the Data Stack and Algorithm platform.
+            </p>
+        </div>
+
+        <div class="doc-header-info">
+            <span>ACADEMIC RESOURCE</span>
+            <strong>DSA VERSION 0.8.0</strong>
+        </div>
+
+    </header>
+
+
+    <!-- DOCUMENTATION LAYOUT -->
+    <div class="doc-layout">
+
+        <!-- TABLE OF CONTENTS -->
+        <aside class="doc-sidebar">
+
+            <h3>CONTENTS</h3>
+
+            <nav class="doc-navigation">
+
+                <a href="#introduction" class="doc-nav-link active">01. Introduction</a>
+                <a href="#objectives" class="doc-nav-link">02. Objectives</a>
+                <a href="#features" class="doc-nav-link">03. Key Features</a>
+                <a href="#technologies" class="doc-nav-link">04. Technologies</a>
+                <a href="#architecture" class="doc-nav-link">05. Architecture</a>
+
+                <div class="doc-nav-divider"></div>
+
+                <span class="doc-nav-label">ALGORITHM MODULES</span>
+
+                <a href="#tower-hanoi" class="doc-nav-link">06. Tower of Hanoi</a>
+                <a href="#binary-tree" class="doc-nav-link">07. Binary Trees</a>
+                <a href="#huffman" class="doc-nav-link">08. Huffman Coding</a>
+                <a href="#dijkstra" class="doc-nav-link">09. Dijkstra's Algorithm</a>
+                <a href="#adjacency" class="doc-nav-link">10. Adjacency Matrices</a>
+                <a href="#prim" class="doc-nav-link">11. Prim's Algorithm</a>
+                <a href="#stack" class="doc-nav-link">12. Stack Structure</a>
+
+                <div class="doc-nav-divider"></div>
+
+                <a href="#complexity" class="doc-nav-link">13. Complexity Analysis</a>
+                <a href="#user-guide" class="doc-nav-link">14. User Guide</a>
+                <a href="#troubleshooting" class="doc-nav-link">15. Troubleshooting</a>
+                <a href="#faq" class="doc-nav-link">16. FAQs</a>
+
+            </nav>
+
+        </aside>
+
+
+        <!-- DOCUMENT CONTENT -->
+        <main class="doc-main">
+
+            <!-- INTRODUCTION -->
+            <section class="doc-section" id="introduction">
+
+                <span class="doc-section-label">01 / OVERVIEW</span>
+
+                <h2>Introduction</h2>
+
+                <p>
+                    DSA – Data Stack and Algorithm is an interactive learning
+                    and algorithm visualization platform developed to help
+                    learners understand fundamental concepts in Data
+                    Structures and Algorithms.
+                </p>
+
+                <p>
+                    The platform presents algorithmic processes through
+                    step-by-step demonstrations, visual representations,
+                    interactive controls and explanatory information.
+                    It allows users to explore how algorithms operate
+                    rather than relying only on theoretical descriptions.
+                </p>
+
+                <div class="doc-highlight">
+                    <strong>Project Focus</strong>
+                    <p>
+                        Learn, visualize and understand the logic behind
+                        fundamental data structures and algorithms.
+                    </p>
+                </div>
+
+            </section>
+
+
+            <!-- OBJECTIVES -->
+            <section class="doc-section" id="objectives">
+
+                <span class="doc-section-label">02 / PROJECT PURPOSE</span>
+
+                <h2>Project Objectives</h2>
+
+                <p>The major objectives of this project are to:</p>
+
+                <ul class="doc-list">
+                    <li>Demonstrate how fundamental data structures work.</li>
+                    <li>Visualize algorithm execution through interactive interfaces.</li>
+                    <li>Explain algorithmic operations step by step.</li>
+                    <li>Explore different approaches to solving computational problems.</li>
+                    <li>Understand time and space complexity.</li>
+                    <li>Provide an accessible learning environment for computer science students.</li>
+                </ul>
+
+            </section>
+
+
+            <!-- FEATURES -->
+            <section class="doc-section" id="features">
+
+                <span class="doc-section-label">03 / PLATFORM CAPABILITIES</span>
+
+                <h2>Key Features</h2>
+
+                <div class="doc-feature-grid">
+
+                    <article class="doc-feature">
+                        <span>01</span>
+                        <h3>Interactive Visualizations</h3>
+                        <p>Observe algorithm execution through graphical demonstrations.</p>
+                    </article>
+
+                    <article class="doc-feature">
+                        <span>02</span>
+                        <h3>Step-by-Step Learning</h3>
+                        <p>Follow algorithm operations one step at a time.</p>
+                    </article>
+
+                    <article class="doc-feature">
+                        <span>03</span>
+                        <h3>Execution Controls</h3>
+                        <p>Use available start, next, previous, reset and speed controls.</p>
+                    </article>
+
+                    <article class="doc-feature">
+                        <span>04</span>
+                        <h3>Complexity Analysis</h3>
+                        <p>Study the computational efficiency of algorithms.</p>
+                    </article>
+
+                    <article class="doc-feature">
+                        <span>05</span>
+                        <h3>Multiple Graph Datasets</h3>
+                        <p>Explore two graph datasets in the graph-based modules.</p>
+                    </article>
+
+                    <article class="doc-feature">
+                        <span>06</span>
+                        <h3>Learning Documentation</h3>
+                        <p>Access explanations and instructions for using the platform.</p>
+                    </article>
+
+                </div>
+
+            </section>
+
+
+            <!-- TECHNOLOGIES -->
+            <section class="doc-section" id="technologies">
+
+                <span class="doc-section-label">04 / DEVELOPMENT TOOLS</span>
+
+                <h2>Technologies Used</h2>
+
+                <div class="doc-table-wrapper">
+                    <table class="doc-table">
+
+                        <thead>
+                            <tr>
+                                <th>Technology</th>
+                                <th>Purpose</th>
+                            </tr>
+                        </thead>
+
+                        <tbody>
+                            <tr>
+                                <td>Python</td>
+                                <td>Implementation of the original data structures and algorithms.</td>
+                            </tr>
+
+                            <tr>
+                                <td>FastAPI</td>
+                                <td>Backend application framework and HTTP routing.</td>
+                            </tr>
+
+                            <tr>
+                                <td>HTML5</td>
+                                <td>Structure and content of the user interface.</td>
+                            </tr>
+
+                            <tr>
+                                <td>CSS3</td>
+                                <td>Styling, layout, responsiveness and visual presentation.</td>
+                            </tr>
+
+                            <tr>
+                                <td>JavaScript</td>
+                                <td>Interactive controls, animations and browser-based visualizations.</td>
+                            </tr>
+
+                            <tr>
+                                <td>Jinja2</td>
+                                <td>Rendering HTML templates through the FastAPI application.</td>
+                            </tr>
+
+                        </tbody>
+
+                    </table>
+                </div>
+
+            </section>
+
+
+            <!-- ARCHITECTURE -->
+            <section class="doc-section" id="architecture">
+
+                <span class="doc-section-label">05 / SYSTEM DESIGN</span>
+
+                <h2>System Architecture</h2>
+
+                <p>
+                    The application follows a frontend and backend
+                    architecture. The frontend presents the interface
+                    and interactive demonstrations, while the backend
+                    provides application routes and server-side functionality.
+                </p>
+
+                <div class="doc-architecture">
+
+                    <div class="architecture-box">
+                        <span>FRONTEND</span>
+                        <strong>HTML · CSS · JavaScript</strong>
+                        <small>User interface and visualizations</small>
+                    </div>
+
+                    <div class="architecture-arrow">↓</div>
+
+                    <div class="architecture-box">
+                        <span>BACKEND</span>
+                        <strong>Python · FastAPI</strong>
+                        <small>Application routes and API services</small>
+                    </div>
+
+                    <div class="architecture-arrow">↓</div>
+
+                    <div class="architecture-box">
+                        <span>ALGORITHM IMPLEMENTATIONS</span>
+                        <strong>Python Source Modules</strong>
+                        <small>Data structures and algorithm logic</small>
+                    </div>
+
+                </div>
+
+                <p>
+                    Jinja2 templates connect the backend routes to the HTML
+                    pages. Static CSS and JavaScript files are served through
+                    FastAPI's static file mounting.
+                </p>
+
+            </section>
+
+
+            <!-- TOWER OF HANOI -->
+            <section class="doc-section algorithm-doc" id="tower-hanoi">
+
+                <span class="doc-section-label">06 / ALGORITHM MODULE</span>
+
+                <h2>Tower of Hanoi</h2>
+
+                <p>
+                    Tower of Hanoi is a recursive mathematical puzzle
+                    involving three rods and a collection of disks of
+                    different sizes.
+                </p>
+
+                <h3>How It Works</h3>
+
+                <ul class="doc-list">
+                    <li>Only one disk can be moved at a time.</li>
+                    <li>Only the top disk of a rod can be moved.</li>
+                    <li>A larger disk cannot be placed on a smaller disk.</li>
+                    <li>The objective is to transfer all disks to the destination rod.</li>
+                </ul>
+
+                <h3>Recursive Principle</h3>
+
+                <p>
+                    The algorithm solves the problem by moving the upper
+                    n−1 disks to an auxiliary rod, moving the largest disk
+                    to the destination, and then moving the n−1 disks onto it.
+                </p>
+
+                <div class="doc-code">
+                    <code>T(n) = 2T(n - 1) + 1</code>
+                    <code>Minimum moves = 2ⁿ - 1</code>
+                </div>
+
+                <h3>How to Use the Module</h3>
+
+                <ol class="doc-list ordered">
+                    <li>Select the number of disks.</li>
+                    <li>Press Start to begin the demonstration.</li>
+                    <li>Use Next and Previous to navigate the moves.</li>
+                    <li>Choose a playback speed.</li>
+                    <li>Press Reset to restart the puzzle.</li>
+                </ol>
+
+            </section>
+
+
+            <!-- BINARY TREE -->
+            <section class="doc-section algorithm-doc" id="binary-tree">
+
+                <span class="doc-section-label">07 / DATA STRUCTURE</span>
+
+                <h2>Binary Tree Traversals</h2>
+
+                <p>
+                    A binary tree is a hierarchical data structure in which
+                    each node can have at most two children: a left child
+                    and a right child.
+                </p>
+
+                <h3>Traversal Methods</h3>
+
+                <div class="doc-method">
+                    <strong>Pre-order</strong>
+                    <code>Root → Left → Right</code>
+                </div>
+
+                <div class="doc-method">
+                    <strong>In-order</strong>
+                    <code>Left → Root → Right</code>
+                </div>
+
+                <div class="doc-method">
+                    <strong>Post-order</strong>
+                    <code>Left → Right → Root</code>
+                </div>
+
+                <div class="doc-method">
+                    <strong>Level-order</strong>
+                    <code>Visit nodes level by level</code>
+                </div>
+
+                <h3>How to Use the Module</h3>
+
+                <ol class="doc-list ordered">
+                    <li>Open Binary Tree Traversals.</li>
+                    <li>Select a traversal method.</li>
+                    <li>Press Start Traversal.</li>
+                    <li>Use Next Node to move through the traversal.</li>
+                    <li>Use Reset Traversal to begin again.</li>
+                </ol>
+
+            </section>
+
+
+            <!-- HUFFMAN -->
+            <section class="doc-section algorithm-doc" id="huffman">
+
+                <span class="doc-section-label">08 / DATA COMPRESSION</span>
+
+                <h2>Huffman Coding</h2>
+
+                <p>
+                    Huffman Coding is a lossless data compression algorithm
+                    that assigns variable-length binary codes to characters
+                    based on their frequencies.
+                </p>
+
+                <h3>How It Works</h3>
+
+                <ul class="doc-list">
+                    <li>Calculate the frequency of each character.</li>
+                    <li>Insert the characters into a priority queue.</li>
+                    <li>Remove the two nodes with the smallest frequencies.</li>
+                    <li>Combine them into a new parent node.</li>
+                    <li>Repeat until one tree remains.</li>
+                    <li>Generate binary codes by traversing the tree.</li>
+                </ul>
+
+                <div class="doc-highlight">
+                    <strong>Important Concept</strong>
+                    <p>
+                        Characters with higher frequencies generally receive
+                        shorter codes, helping reduce the total encoded size.
+                    </p>
+                </div>
+
+                <h3>How to Use the Module</h3>
+
+                <ol class="doc-list ordered">
+                    <li>Open Huffman Coding.</li>
+                    <li>Press Start to construct the Huffman tree.</li>
+                    <li>Use Next Step to observe each combination.</li>
+                    <li>Inspect the generated binary codes.</li>
+                    <li>Enter supported text to encode it.</li>
+                </ol>
+
+            </section>
+
+
+            <!-- DIJKSTRA -->
+            <section class="doc-section algorithm-doc" id="dijkstra">
+
+                <span class="doc-section-label">09 / GRAPH ALGORITHM</span>
+
+                <h2>Dijkstra's Algorithm</h2>
+
+                <p>
+                    Dijkstra's Algorithm finds shortest paths from a
+                    selected starting vertex to other reachable vertices
+                    in a weighted graph with non-negative edge weights.
+                </p>
+
+                <h3>How It Works</h3>
+
+                <ul class="doc-list">
+                    <li>Assign zero distance to the starting vertex.</li>
+                    <li>Assign infinity to all other vertices initially.</li>
+                    <li>Select the unvisited vertex with the smallest known distance.</li>
+                    <li>Update the distances of its neighbouring vertices.</li>
+                    <li>Mark the selected vertex as visited.</li>
+                    <li>Continue until all reachable vertices are processed.</li>
+                </ul>
+
+                <div class="doc-highlight">
+                    <strong>Example from the project</strong>
+                    <p>
+                        In Graph 1, the shortest path from A to L is:
+                        A → D → G → K → H → E → J → L, with a total cost of 21.
+                    </p>
+                </div>
+
+                <h3>How to Use the Module</h3>
+
+                <ol class="doc-list ordered">
+                    <li>Select Graph 1 or Graph 2.</li>
+                    <li>Choose a starting vertex.</li>
+                    <li>Select a destination vertex.</li>
+                    <li>Press Start or Next to observe execution.</li>
+                    <li>Inspect the final shortest path and its cost.</li>
+                </ol>
+
+            </section>
+
+
+            <!-- ADJACENCY -->
+            <section class="doc-section algorithm-doc" id="adjacency">
+
+                <span class="doc-section-label">10 / GRAPH REPRESENTATION</span>
+
+                <h2>Adjacency Matrices</h2>
+
+                <p>
+                    An adjacency matrix is a two-dimensional representation
+                    of a graph. Rows and columns represent vertices, while
+                    cells represent the connections between them.
+                </p>
+
+                <h3>Matrix Representation</h3>
+
+                <ul class="doc-list">
+                    <li>A non-zero value represents an edge and its weight.</li>
+                    <li>A zero represents the absence of an edge.</li>
+                    <li>For an undirected graph, the matrix is symmetric.</li>
+                    <li>The matrix has one row and column for each vertex.</li>
+                </ul>
+
+                <div class="doc-code">
+                    <code>matrix[i][j] = weight of edge (i, j)</code>
+                </div>
+
+                <h3>How to Use the Module</h3>
+
+                <ol class="doc-list ordered">
+                    <li>Select Graph 1 or Graph 2.</li>
+                    <li>Choose weighted or binary matrix view.</li>
+                    <li>Generate the matrix.</li>
+                    <li>Inspect the rows and columns.</li>
+                    <li>Select a cell to view its explanation.</li>
+                </ol>
+
+            </section>
+
+
+            <!-- PRIM -->
+            <section class="doc-section algorithm-doc" id="prim">
+
+                <span class="doc-section-label">11 / GRAPH ALGORITHM</span>
+
+                <h2>Prim's Algorithm</h2>
+
+                <p>
+                    Prim's Algorithm is a greedy algorithm used to find
+                    a Minimum Spanning Tree (MST) of a connected,
+                    weighted, undirected graph.
+                </p>
+
+                <h3>How It Works</h3>
+
+                <ul class="doc-list">
+                    <li>Choose a starting vertex.</li>
+                    <li>Add the starting vertex to the visited set.</li>
+                    <li>Insert its available edges into a priority queue.</li>
+                    <li>Select the smallest edge connecting to an unvisited vertex.</li>
+                    <li>Add the selected vertex and edge to the tree.</li>
+                    <li>Continue until all vertices are connected or no eligible edges remain.</li>
+                </ul>
+
+                <div class="doc-highlight">
+                    <strong>Minimum Spanning Tree</strong>
+                    <p>
+                        An MST connects every vertex in a connected graph
+                        using the minimum possible total edge weight,
+                        without forming cycles.
+                    </p>
+                </div>
+
+                <h3>How to Use the Module</h3>
+
+                <ol class="doc-list ordered">
+                    <li>Select a graph dataset.</li>
+                    <li>Choose a starting vertex.</li>
+                    <li>Press Start Prim.</li>
+                    <li>Use Next Prim to follow the selected edges.</li>
+                    <li>Inspect the final MST and total weight.</li>
+                </ol>
+
+            </section>
+
+
+            <!-- STACK -->
+            <section class="doc-section algorithm-doc" id="stack">
+
+                <span class="doc-section-label">12 / DATA STRUCTURE</span>
+
+                <h2>Stack Data Structure</h2>
+
+                <p>
+                    A stack is a linear data structure that follows the
+                    Last In, First Out (LIFO) principle. The last item
+                    inserted is the first item removed.
+                </p>
+
+                <h3>Stack Operations</h3>
+
+                <div class="doc-method">
+                    <strong>Push</strong>
+                    <code>Add an item to the top.</code>
+                </div>
+
+                <div class="doc-method">
+                    <strong>Pop</strong>
+                    <code>Remove the top item.</code>
+                </div>
+
+                <div class="doc-method">
+                    <strong>Peek</strong>
+                    <code>View the top item without removing it.</code>
+                </div>
+
+                <div class="doc-method">
+                    <strong>Is Empty</strong>
+                    <code>Check whether the stack contains no items.</code>
+                </div>
+
+                <div class="doc-method">
+                    <strong>Display</strong>
+                    <code>Show the stack elements from top to bottom.</code>
+                </div>
+
+                <h3>How to Use the Module</h3>
+
+                <ol class="doc-list ordered">
+                    <li>Enter an item in the input field.</li>
+                    <li>Press Push to insert it.</li>
+                    <li>Use Peek to inspect the top item.</li>
+                    <li>Use Pop to remove the top item.</li>
+                    <li>Use Display to inspect all elements.</li>
+                    <li>Use Check Empty to verify the stack state.</li>
+                    <li>Press Reset to clear the stack.</li>
+                </ol>
+
+            </section>
+
+
+            <!-- COMPLEXITY -->
+            <section class="doc-section" id="complexity">
+
+                <span class="doc-section-label">13 / PERFORMANCE</span>
+
+                <h2>Algorithm Complexity Analysis</h2>
+
+                <p>
+                    Time complexity describes how execution time grows
+                    as input size increases. Space complexity describes
+                    the additional memory required by an algorithm.
+                </p>
+
+                <div class="doc-table-wrapper">
+
+                    <table class="doc-table">
+
+                        <thead>
+                            <tr>
+                                <th>Algorithm</th>
+                                <th>Time Complexity</th>
+                                <th>Space Complexity</th>
+                            </tr>
+                        </thead>
+
+                        <tbody>
+                            <tr>
+                                <td>Tower of Hanoi</td>
+                                <td>O(2ⁿ)</td>
+                                <td>O(n)</td>
+                            </tr>
+
+                            <tr>
+                                <td>Binary Tree Traversals</td>
+                                <td>O(n)</td>
+                                <td>O(n) worst case</td>
+                            </tr>
+
+                            <tr>
+                                <td>Huffman Coding</td>
+                                <td>O(k log k)</td>
+                                <td>O(k)</td>
+                            </tr>
+
+                            <tr>
+                                <td>Dijkstra's Algorithm</td>
+                                <td>O(V² + E)</td>
+                                <td>O(V)</td>
+                            </tr>
+
+                            <tr>
+                                <td>Adjacency Matrix</td>
+                                <td>O(V²)</td>
+                                <td>O(V²)</td>
+                            </tr>
+
+                            <tr>
+                                <td>Prim's Algorithm</td>
+                                <td>O(E log V)</td>
+                                <td>O(E + V)</td>
+                            </tr>
+
+                            <tr>
+                                <td>Stack Operations</td>
+                                <td>O(1) for basic operations</td>
+                                <td>O(n)</td>
+                            </tr>
+
+                        </tbody>
+
+                    </table>
+
+                </div>
+
+                <p class="doc-footnote">
+                    n = number of disks or nodes, k = number of distinct
+                    characters, V = number of vertices, E = number of edges.
+                    Complexity figures describe the underlying algorithmic
+                    approaches; implementation details can affect them.
+                </p>
+
+            </section>
+
+
+            <!-- USER GUIDE -->
+            <section class="doc-section" id="user-guide">
+
+                <span class="doc-section-label">14 / GETTING STARTED</span>
+
+                <h2>General User Guide</h2>
+
+                <ol class="doc-list ordered">
+                    <li>Start the FastAPI application from the project directory.</li>
+                    <li>Open a browser and visit <code>http://127.0.0.1:8000</code>.</li>
+                    <li>Choose an algorithm from the dashboard or sidebar.</li>
+                    <li>Read the introduction and instructions on the module page.</li>
+                    <li>Use the available controls to interact with the demonstration.</li>
+                    <li>Observe the visualizations, explanations and results.</li>
+                    <li>Use Reset whenever you want to repeat an experiment.</li>
+                </ol>
+
+                <div class="doc-code">
+                    <code>uvicorn app:app --reload</code>
+                    <code>http://127.0.0.1:8000</code>
+                </div>
+
+            </section>
+
+
+            <!-- TROUBLESHOOTING -->
+            <section class="doc-section" id="troubleshooting">
+
+                <span class="doc-section-label">15 / SUPPORT</span>
+
+                <h2>Troubleshooting</h2>
+
+                <div class="doc-faq-item">
+                    <h3>The application is not opening.</h3>
+                    <p>Check that the FastAPI server is running and that the correct local address is being used.</p>
+                </div>
+
+                <div class="doc-faq-item">
+                    <h3>A page displays a template error.</h3>
+                    <p>Confirm that the required HTML file exists inside the templates directory and that its route uses the correct filename.</p>
+                </div>
+
+                <div class="doc-faq-item">
+                    <h3>CSS or JavaScript is not loading.</h3>
+                    <p>Check the file path under static/css or static/js and inspect the browser developer console.</p>
+                </div>
+
+                <div class="doc-faq-item">
+                    <h3>An algorithm visualization is not responding.</h3>
+                    <p>Refresh the page, check the browser console and confirm that the corresponding JavaScript file is loaded.</p>
+                </div>
+
+            </section>
+
+
+            <!-- FAQ -->
+            <section class="doc-section" id="faq">
+
+                <span class="doc-section-label">16 / FREQUENTLY ASKED QUESTIONS</span>
+
+                <h2>Frequently Asked Questions</h2>
+
+                <div class="doc-faq-item">
+                    <h3>What does DSA mean?</h3>
+                    <p>DSA means Data Structures and Algorithms.</p>
+                </div>
+
+                <div class="doc-faq-item">
+                    <h3>What is the purpose of the platform?</h3>
+                    <p>It provides an interactive environment for exploring and understanding data structures and algorithms.</p>
+                </div>
+
+                <div class="doc-faq-item">
+                    <h3>Can I repeat an algorithm demonstration?</h3>
+                    <p>Yes. Use the Reset control available on the relevant module.</p>
+                </div>
+
+                <div class="doc-faq-item">
+                    <h3>Does the platform support graph algorithms?</h3>
+                    <p>Yes. Dijkstra's Algorithm, Prim's Algorithm and Adjacency Matrices use the project's graph datasets.</p>
+                </div>
+
+            </section>
+
+
+            <!-- DOCUMENT FOOTER -->
+            <footer class="doc-footer">
+
+                <strong>DSA – DATA STACK AND ALGORITHM</strong>
+
+                <p>Interactive Learning and Algorithm Visualization Platform</p>
+
+                <a href="/">← Return to Dashboard</a>
+
+            </footer>
+
+        </main>
+
+    </div>
+
+</div>
+
+<script src="/static/js/documentation.js"></script>
+
+</body>
+</html>

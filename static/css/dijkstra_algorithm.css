@@ -1,0 +1,612 @@
+
+/* =========================================
+   DIJKSTRA'S ALGORITHM
+   DSA - DATA STACK AND ALGORITHM
+========================================= */
+
+:root {
+    --dijkstra-navy: #101b35;
+    --dijkstra-dark: #172542;
+    --dijkstra-gold: #c6a15b;
+    --dijkstra-white: #ffffff;
+    --dijkstra-light: #f4f6fa;
+    --dijkstra-text: #26334b;
+    --dijkstra-muted: #778196;
+    --dijkstra-border: #e3e7ef;
+    --dijkstra-green: #26966b;
+    --dijkstra-blue: #3978d4;
+    --dijkstra-red: #d45d5d;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    background: var(--dijkstra-light);
+    color: var(--dijkstra-text);
+    font-family: "Segoe UI", Arial, sans-serif;
+}
+
+.module-container {
+    width: 100%;
+    max-width: 1500px;
+    margin: 0 auto;
+    padding: 30px;
+}
+
+/* HEADER */
+
+.module-header {
+    background: var(--dijkstra-navy);
+    color: var(--dijkstra-white);
+    padding: 45px;
+    border-radius: 16px;
+    margin-bottom: 28px;
+    position: relative;
+    overflow: hidden;
+}
+
+.module-header::after {
+    content: "";
+    position: absolute;
+    width: 250px;
+    height: 250px;
+    right: -70px;
+    top: -100px;
+    border: 2px solid rgba(198, 161, 91, 0.3);
+    border-radius: 50%;
+}
+
+.back-link {
+    display: inline-block;
+    color: var(--dijkstra-gold);
+    text-decoration: none;
+    font-weight: 600;
+    margin-bottom: 25px;
+}
+
+.module-label {
+    color: var(--dijkstra-gold);
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 2px;
+    margin-bottom: 12px;
+}
+
+.module-header h1 {
+    font-size: clamp(30px, 5vw, 48px);
+    margin: 0 0 14px;
+}
+
+.module-header p {
+    color: #d2d9e7;
+    max-width: 650px;
+    line-height: 1.7;
+    margin: 0;
+}
+
+/* OVERVIEW */
+
+.dijkstra-overview {
+    background: var(--dijkstra-white);
+    border-left: 5px solid var(--dijkstra-gold);
+    padding: 28px;
+    border-radius: 12px;
+    margin-bottom: 25px;
+    box-shadow: 0 4px 18px rgba(16, 27, 53, 0.05);
+}
+
+.section-tag {
+    color: var(--dijkstra-gold);
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: 1.5px;
+}
+
+.dijkstra-overview h2 {
+    color: var(--dijkstra-navy);
+    margin: 10px 0;
+}
+
+.dijkstra-overview p {
+    color: var(--dijkstra-muted);
+    line-height: 1.7;
+    margin: 0;
+}
+
+/* GENERAL PANELS */
+
+.dijkstra-panel {
+    background: var(--dijkstra-white);
+    padding: 28px;
+    border-radius: 14px;
+    margin-bottom: 25px;
+    box-shadow: 0 4px 18px rgba(16, 27, 53, 0.045);
+}
+
+.section-heading {
+    margin-bottom: 24px;
+}
+
+.section-heading h2 {
+    color: var(--dijkstra-navy);
+    font-size: 21px;
+    margin: 0 0 8px;
+}
+
+.section-heading p {
+    color: var(--dijkstra-muted);
+    font-size: 14px;
+    line-height: 1.6;
+    margin: 0;
+}
+
+/* CONFIGURATION */
+
+.configuration-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 18px;
+}
+
+.form-group {
+    display: flex;
+    flex-direction: column;
+    gap: 9px;
+}
+
+.form-group label {
+    color: var(--dijkstra-navy);
+    font-size: 13px;
+    font-weight: 700;
+}
+
+.form-group select {
+    width: 100%;
+    min-height: 46px;
+    padding: 10px 12px;
+    border: 1px solid var(--dijkstra-border);
+    border-radius: 8px;
+    background: #fff;
+    color: var(--dijkstra-text);
+    outline: none;
+    font-size: 14px;
+}
+
+.form-group select:focus {
+    border-color: var(--dijkstra-gold);
+    box-shadow: 0 0 0 3px rgba(198, 161, 91, 0.13);
+}
+
+/* BUTTONS */
+
+.control-buttons {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-top: 25px;
+}
+
+.control-buttons button {
+    border: none;
+    padding: 13px 22px;
+    border-radius: 8px;
+    cursor: pointer;
+    font-size: 13px;
+    font-weight: 700;
+    transition: 0.2s ease;
+}
+
+.control-buttons button:hover {
+    transform: translateY(-2px);
+    filter: brightness(1.08);
+}
+
+.primary-btn {
+    background: var(--dijkstra-navy);
+    color: white;
+}
+
+.secondary-btn {
+    background: var(--dijkstra-gold);
+    color: var(--dijkstra-navy);
+}
+
+.reset-btn {
+    background: #edf0f5;
+    color: var(--dijkstra-navy);
+}
+
+/* STATISTICS */
+
+.dijkstra-stats {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 18px;
+    margin-bottom: 25px;
+}
+
+.stat-card {
+    background: var(--dijkstra-white);
+    padding: 23px;
+    border-radius: 12px;
+    border-bottom: 3px solid var(--dijkstra-gold);
+    box-shadow: 0 4px 18px rgba(16, 27, 53, 0.045);
+}
+
+.stat-card span {
+    display: block;
+    color: var(--dijkstra-muted);
+    font-size: 12px;
+    margin-bottom: 12px;
+}
+
+.stat-card strong {
+    color: var(--dijkstra-navy);
+    font-size: 25px;
+}
+
+/* GRAPH VISUALIZATION */
+
+.graph-legend {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 20px;
+    margin-bottom: 20px;
+}
+
+.graph-legend span {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    color: var(--dijkstra-muted);
+    font-size: 12px;
+}
+
+.legend-dot {
+    width: 11px;
+    height: 11px;
+    border-radius: 50%;
+    display: inline-block;
+}
+
+.legend-dot.unvisited {
+    background: #9aa5b5;
+}
+
+.legend-dot.active {
+    background: var(--dijkstra-gold);
+}
+
+.legend-dot.visited {
+    background: var(--dijkstra-green);
+}
+
+.legend-dot.shortest {
+    background: var(--dijkstra-blue);
+}
+
+.graph-visualization {
+    width: 100%;
+    min-height: 460px;
+    border: 1px solid var(--dijkstra-border);
+    border-radius: 12px;
+    background:
+        radial-gradient(#dce2eb 1px, transparent 1px);
+    background-size: 22px 22px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+    position: relative;
+}
+
+.graph-placeholder {
+    color: var(--dijkstra-muted);
+    text-align: center;
+    padding: 30px;
+    font-size: 14px;
+}
+
+/* SVG GRAPH */
+
+.graph-visualization svg {
+    width: 100%;
+    height: 100%;
+    min-height: 460px;
+    display: block;
+}
+
+.graph-edge {
+    stroke: #aeb8c8;
+    stroke-width: 2.5;
+    transition: stroke 0.3s ease, stroke-width 0.3s ease;
+}
+
+.graph-edge.shortest-edge {
+    stroke: var(--dijkstra-blue);
+    stroke-width: 4;
+}
+
+.graph-edge.active-edge {
+    stroke: var(--dijkstra-gold);
+    stroke-width: 4;
+}
+
+.edge-weight {
+    fill: var(--dijkstra-navy);
+    font-size: 13px;
+    font-weight: 700;
+    text-anchor: middle;
+    dominant-baseline: middle;
+}
+
+.graph-node circle {
+    fill: #9aa5b5;
+    stroke: white;
+    stroke-width: 3;
+    transition: fill 0.3s ease;
+}
+
+.graph-node text {
+    fill: white;
+    font-size: 15px;
+    font-weight: 800;
+    text-anchor: middle;
+    dominant-baseline: middle;
+    pointer-events: none;
+}
+
+.graph-node.current circle {
+    fill: var(--dijkstra-gold);
+    stroke: #8d6b31;
+}
+
+.graph-node.visited circle {
+    fill: var(--dijkstra-green);
+}
+
+.graph-node.path-node circle {
+    fill: var(--dijkstra-blue);
+}
+
+/* EXECUTION PROGRESS */
+
+.execution-progress {
+    margin-bottom: 22px;
+}
+
+.progress-track {
+    height: 10px;
+    background: #edf0f5;
+    border-radius: 20px;
+    overflow: hidden;
+}
+
+#dijkstraProgressBar {
+    height: 100%;
+    width: 0%;
+    background: var(--dijkstra-gold);
+    border-radius: inherit;
+    transition: width 0.3s ease;
+}
+
+.execution-information {
+    background: #f7f8fb;
+    border-left: 4px solid var(--dijkstra-gold);
+    padding: 22px;
+    border-radius: 8px;
+}
+
+.execution-information span {
+    color: var(--dijkstra-gold);
+    font-size: 12px;
+    font-weight: 800;
+}
+
+.execution-information h3 {
+    color: var(--dijkstra-navy);
+    margin: 10px 0;
+}
+
+.execution-information p {
+    color: var(--dijkstra-muted);
+    font-size: 14px;
+    line-height: 1.7;
+    margin: 0;
+}
+
+/* DISTANCE TABLE */
+
+.table-wrapper {
+    width: 100%;
+    overflow-x: auto;
+}
+
+.dijkstra-table {
+    width: 100%;
+    border-collapse: collapse;
+    min-width: 600px;
+}
+
+.dijkstra-table th {
+    background: var(--dijkstra-navy);
+    color: white;
+    text-align: left;
+    padding: 15px;
+    font-size: 12px;
+}
+
+.dijkstra-table td {
+    padding: 15px;
+    border-bottom: 1px solid var(--dijkstra-border);
+    font-size: 13px;
+    color: var(--dijkstra-text);
+}
+
+.dijkstra-table tbody tr:hover {
+    background: #f8f9fc;
+}
+
+.vertex-status {
+    display: inline-block;
+    padding: 5px 10px;
+    border-radius: 20px;
+    font-size: 11px;
+    font-weight: 700;
+}
+
+.status-unvisited {
+    color: #667085;
+    background: #edf0f5;
+}
+
+.status-visited {
+    color: #18734f;
+    background: #e5f5ee;
+}
+
+/* SHORTEST PATH */
+
+.shortest-path-result {
+    display: grid;
+    grid-template-columns: 1fr 190px;
+    gap: 18px;
+}
+
+.path-display,
+.path-cost {
+    background: var(--dijkstra-navy);
+    color: white;
+    border-radius: 10px;
+    padding: 25px;
+}
+
+.path-display span,
+.path-cost span {
+    color: var(--dijkstra-gold);
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: 1px;
+}
+
+.path-display h3 {
+    font-size: 22px;
+    margin: 15px 0 0;
+    overflow-wrap: anywhere;
+}
+
+.path-cost strong {
+    display: block;
+    font-size: 30px;
+    margin-top: 15px;
+    color: white;
+}
+
+/* COMPLEXITY */
+
+.complexity-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 18px;
+}
+
+.complexity-card {
+    padding: 23px;
+    background: #f7f8fb;
+    border: 1px solid var(--dijkstra-border);
+    border-radius: 10px;
+}
+
+.complexity-card span {
+    display: block;
+    color: var(--dijkstra-muted);
+    font-size: 12px;
+    margin-bottom: 12px;
+}
+
+.complexity-card strong {
+    color: var(--dijkstra-gold);
+    font-size: 27px;
+}
+
+.complexity-card p {
+    color: var(--dijkstra-muted);
+    font-size: 13px;
+    line-height: 1.7;
+    margin-bottom: 0;
+}
+
+/* FOOTER */
+
+.module-footer {
+    text-align: center;
+    padding: 30px 15px;
+    color: var(--dijkstra-muted);
+}
+
+.module-footer p {
+    color: var(--dijkstra-navy);
+    font-size: 13px;
+    font-weight: 800;
+    letter-spacing: 1px;
+}
+
+.module-footer span {
+    font-size: 12px;
+}
+
+/* RESPONSIVE DESIGN */
+
+@media (max-width: 1000px) {
+    .configuration-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .dijkstra-stats {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 650px) {
+    .module-container {
+        padding: 14px;
+    }
+
+    .module-header {
+        padding: 28px 22px;
+    }
+
+    .dijkstra-panel {
+        padding: 20px 16px;
+    }
+
+    .configuration-grid,
+    .dijkstra-stats,
+    .complexity-grid,
+    .shortest-path-result {
+        grid-template-columns: 1fr;
+    }
+
+    .graph-visualization {
+        min-height: 350px;
+    }
+
+    .graph-visualization svg {
+        min-height: 350px;
+    }
+
+    .control-buttons {
+        flex-direction: column;
+    }
+
+    .control-buttons button {
+        width: 100%;
+    }
+
+    .graph-legend {
+        gap: 12px;
+    }
+}

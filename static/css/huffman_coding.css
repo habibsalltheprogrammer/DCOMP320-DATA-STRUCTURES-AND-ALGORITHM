@@ -1,0 +1,709 @@
+
+/* =========================================
+   HUFFMAN CODING VISUALIZER
+   ========================================= */
+
+.huffman-page {
+    background: #f4f6fa;
+    color: #172033;
+}
+
+.huffman-page .module-container {
+    max-width: 1250px;
+    margin: 0 auto;
+    padding: 35px 25px;
+}
+
+.huffman-page .module-header {
+    margin-bottom: 35px;
+}
+
+.huffman-page .back-link {
+    display: inline-block;
+    margin-bottom: 25px;
+    color: #b18b46;
+    font-weight: 700;
+    text-decoration: none;
+}
+
+.huffman-page .module-tag,
+.section-label {
+    color: #b18b46;
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: 2px;
+}
+
+.huffman-page .module-header h1 {
+    margin: 12px 0;
+    font-size: clamp(32px, 5vw, 48px);
+    color: #172033;
+}
+
+.huffman-page .module-header p {
+    max-width: 700px;
+    color: #687386;
+    line-height: 1.7;
+}
+
+/* OVERVIEW */
+
+.huffman-overview {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 18px;
+    margin-bottom: 30px;
+}
+
+.overview-card {
+    padding: 23px;
+    background: #ffffff;
+    border: 1px solid #e5e9f0;
+    border-radius: 13px;
+}
+
+.overview-card span,
+.stat-card span,
+.complexity-card span {
+    color: #a27c3d;
+    font-size: 10px;
+    font-weight: 800;
+    letter-spacing: 1.3px;
+}
+
+.overview-card h3 {
+    margin: 12px 0 8px;
+    font-size: 19px;
+    color: #172033;
+}
+
+.overview-card p {
+    margin: 0;
+    color: #778195;
+    font-size: 13px;
+    line-height: 1.6;
+}
+
+/* GENERAL SECTIONS */
+
+.huffman-section {
+    margin-bottom: 25px;
+    padding: 28px;
+    background: #ffffff;
+    border: 1px solid #e5e9f0;
+    border-radius: 15px;
+    box-shadow: 0 5px 20px rgba(20, 32, 55, 0.035);
+}
+
+.section-heading {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 15px;
+    margin-bottom: 12px;
+}
+
+.section-heading h2 {
+    margin: 8px 0 0;
+    font-size: 23px;
+    color: #172033;
+}
+
+.section-description {
+    color: #778195;
+    font-size: 13px;
+    line-height: 1.7;
+}
+
+.assignment-badge {
+    padding: 9px 13px;
+    border-radius: 30px;
+    background: #fbf5e9;
+    color: #987239;
+    font-size: 11px;
+    font-weight: 700;
+}
+
+.status-indicator {
+    padding: 8px 13px;
+    border-radius: 30px;
+    background: #eef2f7;
+    color: #536176;
+    font-size: 11px;
+    font-weight: 700;
+}
+
+/* TABLES */
+
+.frequency-table-wrapper {
+    overflow-x: auto;
+    margin-top: 20px;
+}
+
+.frequency-table {
+    width: 100%;
+    border-collapse: collapse;
+    text-align: left;
+}
+
+.frequency-table th {
+    padding: 15px;
+    background: #172033;
+    color: #ffffff;
+    font-size: 12px;
+}
+
+.frequency-table td {
+    padding: 15px;
+    border-bottom: 1px solid #e9edf3;
+    color: #536176;
+    font-size: 13px;
+}
+
+.frequency-table tbody tr:hover {
+    background: #faf8f3;
+}
+
+.frequency-table td:first-child {
+    color: #172033;
+    font-weight: 800;
+}
+
+.empty-table {
+    text-align: center;
+    color: #8892a2 !important;
+}
+
+/* BUTTONS AND CONTROLS */
+
+.tree-toolbar,
+.tree-controls,
+.speed-control,
+.encoding-controls {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 12px;
+}
+
+.tree-toolbar {
+    justify-content: space-between;
+    margin: 25px 0;
+}
+
+.primary-btn,
+.secondary-btn {
+    padding: 12px 18px;
+    border: none;
+    border-radius: 7px;
+    font-size: 12px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: 0.2s ease;
+}
+
+.primary-btn {
+    background: #172033;
+    color: #ffffff;
+}
+
+.primary-btn:hover {
+    background: #263957;
+    transform: translateY(-2px);
+}
+
+.secondary-btn {
+    background: #edf0f5;
+    color: #26334a;
+}
+
+.secondary-btn:hover {
+    background: #e0e5ed;
+}
+
+.primary-btn:disabled,
+.secondary-btn:disabled {
+    opacity: 0.45;
+    cursor: not-allowed;
+    transform: none;
+}
+
+.speed-control label,
+.field-label {
+    color: #536176;
+    font-size: 12px;
+    font-weight: 700;
+}
+
+.speed-control select {
+    padding: 10px 13px;
+    border: 1px solid #dce2eb;
+    border-radius: 7px;
+    background: #ffffff;
+    color: #172033;
+}
+
+/* PROGRESS */
+
+.construction-progress {
+    margin: 25px 0;
+}
+
+.progress-info {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 9px;
+    color: #697589;
+    font-size: 12px;
+    font-weight: 700;
+}
+
+.progress-track {
+    height: 8px;
+    overflow: hidden;
+    border-radius: 20px;
+    background: #e9edf3;
+}
+
+#constructionProgressBar {
+    width: 0;
+    height: 100%;
+    border-radius: 20px;
+    background: #c6a15b;
+    transition: width 0.35s ease;
+}
+
+/* TREE VISUALIZATION */
+
+.tree-visualization-wrapper {
+    min-height: 360px;
+    padding: 25px;
+    overflow: auto;
+    background: #111c30;
+    border-radius: 12px;
+}
+
+.huffman-tree {
+    min-width: 520px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    min-height: 310px;
+}
+
+.tree-placeholder {
+    text-align: center;
+    color: #ffffff;
+}
+
+.tree-placeholder span {
+    color: #c6a15b;
+    font-size: 13px;
+    font-weight: 800;
+    letter-spacing: 2px;
+}
+
+.tree-placeholder p {
+    color: #b8c2d3;
+    font-size: 13px;
+}
+
+.tree-legend {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 22px;
+    margin-top: 20px;
+    color: #687386;
+    font-size: 12px;
+}
+
+.tree-legend span {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+}
+
+.legend-dot {
+    width: 10px;
+    height: 10px;
+    display: inline-block;
+    border-radius: 50%;
+}
+
+.legend-dot.leaf {
+    background: #c6a15b;
+}
+
+.legend-dot.parent {
+    background: #6583b5;
+}
+
+.legend-dot.active {
+    background: #44c49b;
+}
+
+/* CONSTRUCTION EXPLANATION */
+
+.construction-explanation {
+    margin-top: 25px;
+    padding: 20px;
+    border-left: 4px solid #c6a15b;
+    background: #faf8f3;
+    border-radius: 5px;
+}
+
+.construction-explanation h3 {
+    margin: 10px 0;
+    color: #172033;
+}
+
+.construction-explanation p {
+    margin: 0;
+    color: #687386;
+    font-size: 13px;
+    line-height: 1.7;
+}
+
+/* PRIORITY QUEUE */
+
+.priority-queue {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 12px;
+    min-height: 90px;
+    margin-top: 20px;
+    padding: 18px;
+    background: #f4f6fa;
+    border-radius: 10px;
+}
+
+.queue-placeholder {
+    color: #8892a2;
+    font-size: 13px;
+}
+
+.queue-node {
+    min-width: 65px;
+    padding: 13px;
+    text-align: center;
+    background: #ffffff;
+    border: 1px solid #dce2eb;
+    border-radius: 9px;
+}
+
+.queue-node strong {
+    display: block;
+    color: #172033;
+    font-size: 17px;
+}
+
+.queue-node span {
+    display: block;
+    margin-top: 5px;
+    color: #987239;
+    font-size: 11px;
+}
+
+/* ENCODING */
+
+.field-label {
+    display: block;
+    margin: 20px 0 10px;
+}
+
+#originalText {
+    width: 100%;
+    padding: 15px;
+    resize: vertical;
+    border: 1px solid #dce2eb;
+    border-radius: 8px;
+    outline: none;
+    color: #172033;
+    font-family: monospace;
+    font-size: 13px;
+}
+
+#originalText:focus {
+    border-color: #c6a15b;
+}
+
+.encoding-controls {
+    margin-top: 15px;
+}
+
+.encoding-result {
+    margin-top: 22px;
+    padding: 20px;
+    background: #111c30;
+    border-radius: 10px;
+}
+
+.result-heading {
+    display: flex;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 10px;
+    color: #c6a15b;
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: 1px;
+}
+
+#encodedBitCount {
+    color: #ffffff;
+}
+
+.encoded-output {
+    margin-top: 15px;
+    overflow-wrap: anywhere;
+    color: #ffffff;
+    font-family: monospace;
+    font-size: 13px;
+    line-height: 2;
+}
+
+.compression-stats {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 15px;
+    margin-top: 20px;
+}
+
+.stat-card,
+.complexity-card {
+    padding: 20px;
+    background: #f4f6fa;
+    border-radius: 10px;
+}
+
+.stat-card h3 {
+    margin: 12px 0 0;
+    color: #172033;
+    font-size: 24px;
+}
+
+/* COMPLEXITY */
+
+.complexity-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 15px;
+    margin-top: 20px;
+}
+
+.complexity-card h3 {
+    margin: 13px 0;
+    color: #172033;
+    font-size: 22px;
+}
+
+.complexity-card p {
+    color: #778195;
+    font-size: 12px;
+    line-height: 1.6;
+}
+
+/* FOOTER */
+
+.module-footer {
+    display: flex;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 10px;
+    padding: 25px 0;
+    color: #778195;
+    font-size: 11px;
+}
+
+.module-footer p {
+    color: #172033;
+    font-weight: 800;
+    letter-spacing: 1px;
+}
+
+/* RESPONSIVE DESIGN */
+
+@media (max-width: 800px) {
+    .huffman-overview,
+    .complexity-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .compression-stats {
+        grid-template-columns: 1fr;
+    }
+
+    .tree-toolbar {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+}
+
+@media (max-width: 550px) {
+    .huffman-page .module-container {
+        padding: 22px 14px;
+    }
+
+    .huffman-section {
+        padding: 18px;
+    }
+
+    .section-heading h2 {
+        font-size: 20px;
+    }
+
+    .tree-visualization-wrapper {
+        padding: 12px;
+    }
+
+    .tree-controls {
+        width: 100%;
+    }
+
+    .tree-controls button {
+        flex: 1;
+    }
+}
+
+/* =========================================
+   HUFFMAN TREE DIAGRAM
+   ========================================= */
+
+.tree-diagram {
+    display: flex;
+    justify-content: center;
+    width: max-content;
+    min-width: 100%;
+    padding: 20px 30px 35px;
+}
+
+.tree-branch {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    position: relative;
+}
+
+.tree-node {
+    width: 65px;
+    height: 65px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+    z-index: 2;
+    border: 2px solid;
+    border-radius: 50%;
+    background: #172033;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.25);
+}
+
+.tree-node strong {
+    color: #ffffff;
+    font-size: 17px;
+}
+
+.tree-node span {
+    margin-top: 3px;
+    color: #d5deed;
+    font-size: 11px;
+}
+
+.tree-node.leaf-node {
+    border-color: #c6a15b;
+}
+
+.tree-node.parent-node {
+    border-color: #6583b5;
+    background: #263957;
+}
+
+.tree-children {
+    display: flex;
+    justify-content: center;
+    align-items: flex-start;
+    position: relative;
+    gap: 12px;
+    padding-top: 42px;
+}
+
+/* Vertical connection from parent */
+.tree-children::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 50%;
+    width: 2px;
+    height: 20px;
+    background: #8293ac;
+}
+
+/* Individual child branches */
+.tree-child {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    position: relative;
+    padding-top: 20px;
+}
+
+/* Diagonal connecting lines */
+.tree-child::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    width: 2px;
+    height: 24px;
+    background: #8293ac;
+}
+
+.tree-child.left-child::before {
+    right: 0;
+    transform: rotate(35deg);
+    transform-origin: top;
+}
+
+.tree-child.right-child::before {
+    left: 0;
+    transform: rotate(-35deg);
+    transform-origin: top;
+}
+
+/* Binary branch labels */
+.edge-label {
+    position: absolute;
+    top: 2px;
+    z-index: 3;
+    padding: 3px 7px;
+    border-radius: 4px;
+    background: #c6a15b;
+    color: #172033;
+    font-size: 11px;
+    font-weight: 900;
+}
+
+/* Leaf nodes */
+.leaf-node {
+    background: #3a3427;
+}
+
+/* Responsive tree */
+@media (max-width: 600px) {
+    .tree-diagram {
+        padding-left: 15px;
+        padding-right: 15px;
+    }
+
+    .tree-node {
+        width: 55px;
+        height: 55px;
+    }
+
+    .tree-children {
+        gap: 5px;
+    }
+}

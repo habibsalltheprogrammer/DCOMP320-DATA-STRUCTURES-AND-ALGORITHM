@@ -1,0 +1,293 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Huffman Coding | DSA</title>
+
+    <link rel="stylesheet" href="/static/css/style.css">
+    <link rel="stylesheet" href="/static/css/huffman_coding.css">
+</head>
+
+<body class="huffman-page">
+
+    <main class="module-container">
+
+        <header class="module-header">
+            <a href="/" class="back-link">← Back to Dashboard</a>
+            <span class="module-tag">DATA STRUCTURES & ALGORITHMS</span>
+            <h1>Huffman Coding</h1>
+            <p>
+                Explore lossless data compression through frequency analysis,
+                priority queues, binary trees and variable-length codes.
+            </p>
+        </header>
+
+        <section class="huffman-overview">
+            <div class="overview-card">
+                <span>ALGORITHM</span>
+                <h3>Greedy Algorithm</h3>
+                <p>Selects the two lowest frequencies repeatedly.</p>
+            </div>
+
+            <div class="overview-card">
+                <span>DATA STRUCTURE</span>
+                <h3>Min-Heap</h3>
+                <p>Maintains nodes in ascending frequency order.</p>
+            </div>
+
+            <div class="overview-card">
+                <span>APPLICATION</span>
+                <h3>Data Compression</h3>
+                <p>Uses variable-length binary codes.</p>
+            </div>
+        </section>
+
+        <section class="huffman-section">
+            <div class="section-heading">
+                <div>
+                    <span class="section-label">01 / INPUT DATA</span>
+                    <h2>Character Frequencies</h2>
+                </div>
+                <span class="assignment-badge">Assignment Dataset</span>
+            </div>
+
+            <p class="section-description">
+                These are the original symbol frequencies used in your
+                Python assignment.
+            </p>
+
+            <div class="frequency-table-wrapper">
+                <table class="frequency-table">
+                    <thead>
+                        <tr>
+                            <th>Character</th>
+                            <th>Frequency</th>
+                            <th>Percentage</th>
+                        </tr>
+                    </thead>
+                    <tbody id="frequencyTableBody"></tbody>
+                </table>
+            </div>
+        </section>
+
+        <section class="huffman-section">
+            <div class="section-heading">
+                <div>
+                    <span class="section-label">02 / TREE CONSTRUCTION</span>
+                    <h2>Huffman Tree Visualizer</h2>
+                </div>
+                <span class="status-indicator" id="treeStatus">
+                    Ready to build
+                </span>
+            </div>
+
+            <p class="section-description">
+                Watch how the two smallest frequency nodes are combined
+                until one complete Huffman tree remains.
+            </p>
+
+            <div class="tree-toolbar">
+                <div class="tree-controls">
+                    <button id="startHuffmanBtn" class="primary-btn">
+                        Start Construction
+                    </button>
+
+                    <button id="nextHuffmanBtn" class="secondary-btn">
+                        Next Step →
+                    </button>
+
+                    <button id="resetHuffmanBtn" class="secondary-btn">
+                        Reset
+                    </button>
+                </div>
+
+                <div class="speed-control">
+                    <label for="huffmanSpeed">Animation Speed</label>
+                    <select id="huffmanSpeed">
+                        <option value="slow">Slow</option>
+                        <option value="normal" selected>Normal</option>
+                        <option value="fast">Fast</option>
+                    </select>
+                </div>
+            </div>
+
+            <div class="construction-progress">
+                <div class="progress-info">
+                    <span id="constructionStep">Step 0 of 4</span>
+                    <span id="constructionPercentage">0%</span>
+                </div>
+
+                <div class="progress-track">
+                    <div id="constructionProgressBar"></div>
+                </div>
+            </div>
+
+            <div class="tree-visualization-wrapper">
+                <div id="huffmanTree" class="huffman-tree">
+                    <div class="tree-placeholder">
+                        <span>HUFFMAN TREE</span>
+                        <p>Press Start Construction to build the tree.</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="tree-legend">
+                <span><i class="legend-dot leaf"></i> Character Node</span>
+                <span><i class="legend-dot parent"></i> Combined Node</span>
+                <span><i class="legend-dot active"></i> Active Node</span>
+            </div>
+
+            <div class="construction-explanation">
+                <span class="section-label">CURRENT OPERATION</span>
+                <h3 id="constructionTitle">Waiting to begin</h3>
+                <p id="constructionExplanation">
+                    The algorithm will select the two nodes with the
+                    smallest frequencies and combine them.
+                </p>
+            </div>
+        </section>
+
+        <section class="huffman-section">
+            <div class="section-heading">
+                <div>
+                    <span class="section-label">03 / PRIORITY QUEUE</span>
+                    <h2>Min-Heap Operations</h2>
+                </div>
+            </div>
+
+            <p class="section-description">
+                Observe the nodes waiting in the priority queue during
+                each construction step.
+            </p>
+
+            <div id="priorityQueue" class="priority-queue">
+                <p class="queue-placeholder">
+                    Priority queue will appear here.
+                </p>
+            </div>
+        </section>
+
+        <section class="huffman-section">
+            <div class="section-heading">
+                <div>
+                    <span class="section-label">04 / CODE GENERATION</span>
+                    <h2>Generated Huffman Codes</h2>
+                </div>
+            </div>
+
+            <div class="frequency-table-wrapper">
+                <table class="frequency-table">
+                    <thead>
+                        <tr>
+                            <th>Character</th>
+                            <th>Frequency</th>
+                            <th>Binary Code</th>
+                            <th>Code Length</th>
+                        </tr>
+                    </thead>
+                    <tbody id="huffmanCodesBody">
+                        <tr>
+                            <td colspan="4" class="empty-table">
+                                Complete tree construction to generate codes.
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+        <section class="huffman-section">
+            <div class="section-heading">
+                <div>
+                    <span class="section-label">05 / ENCODING</span>
+                    <h2>Text Encoding Demonstration</h2>
+                </div>
+            </div>
+
+            <label for="originalText" class="field-label">
+                Original Text
+            </label>
+
+            <textarea
+                id="originalText"
+                rows="3"
+                placeholder="Enter text using the characters a, b, c, d and e..."
+            >aabbbbccccccccddddddddddddddddeeeeeeeeeeeeeeee</textarea>
+
+            <div class="encoding-controls">
+                <button id="encodeTextBtn" class="primary-btn">
+                    Encode Text
+                </button>
+            </div>
+
+            <div class="encoding-result">
+                <div class="result-heading">
+                    <span>ENCODED BINARY STRING</span>
+                    <span id="encodedBitCount">0 bits</span>
+                </div>
+
+                <div id="encodedOutput" class="encoded-output">
+                    Encoded result will appear here.
+                </div>
+            </div>
+
+            <div class="compression-stats">
+                <div class="stat-card">
+                    <span>Original Characters</span>
+                    <h3 id="originalCharacterCount">46</h3>
+                </div>
+
+                <div class="stat-card">
+                    <span>Encoded Bits</span>
+                    <h3 id="encodedLength">0</h3>
+                </div>
+
+                <div class="stat-card">
+                    <span>Average Bits / Character</span>
+                    <h3 id="averageBits">0</h3>
+                </div>
+            </div>
+        </section>
+
+        <section class="huffman-section">
+            <div class="section-heading">
+                <div>
+                    <span class="section-label">06 / ANALYSIS</span>
+                    <h2>Algorithm Complexity</h2>
+                </div>
+            </div>
+
+            <div class="complexity-grid">
+                <div class="complexity-card">
+                    <span>Tree Construction</span>
+                    <h3>O(n log n)</h3>
+                    <p>Repeated priority queue operations.</p>
+                </div>
+
+                <div class="complexity-card">
+                    <span>Code Generation</span>
+                    <h3>O(n)</h3>
+                    <p>Visits each node in the Huffman tree.</p>
+                </div>
+
+                <div class="complexity-card">
+                    <span>Space Complexity</span>
+                    <h3>O(n)</h3>
+                    <p>Stores the tree and generated codes.</p>
+                </div>
+            </div>
+        </section>
+
+        <footer class="module-footer">
+            <p>DSA — DATA STACK AND ALGORITHM</p>
+            <span>Huffman Coding Visualizer</span>
+        </footer>
+
+    </main>
+
+    <script src="/static/js/huffman_coding.js"></script>
+
+</body>
+</html>
